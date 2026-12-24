@@ -1,29 +1,2748 @@
 <!doctype html>
 <html lang="tr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Muallim Defteri — Sınıf ve Ödev Portalı</title>
-    <meta name="description" content="Burak Turgut ve Canan Yakut öğretmenler için haftalık öğrenci takibi, ödevler, Google Takvim bağlantısı, söz hakkı seçici, ders planları ve kaynak portalı." />
-    <meta property="og:title" content="Muallim Defteri — Sınıf ve Ödev Portalı" />
-    <meta property="og:description" content="Haftalık ödev ve devamsızlık takibi, 20 öğrencili söz hakkı seçici, ders planları, kaynaklar ve Türk edebiyatından alıntılar." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#F6F7F9] text-[#111827] antialiased">
-    <noscript>
-      <div style="padding:24px;font-family:sans-serif;text-align:center;">
-        Bu portalı görüntülemek için tarayıcınızda JavaScript etkinleştirilmelidir.
-      </div>
-    </noscript>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muallim Defteri — Sınıf ve Ödev Portalı</title>
+  <meta name="description" content="Burak Turgut ve Canan Yakut öğretmenler için haftalık öğrenci takibi, ödevler, Google Takvim bağlantısı, söz hakkı seçici, ders planları ve kaynak portalı." />
+  <meta property="og:title" content="Muallim Defteri — Sınıf ve Ödev Portalı" />
+  <meta property="og:description" content="Haftalık ödev ve devamsızlık takibi, 20 öğrencili söz hakkı seçici, ders planları, kaynaklar ve Türk edebiyatından alıntılar." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-muted: #F8F9FB;
+      --surface-hover: #ECEFF3;
+      --border: #E2E6EC;
+      --border-soft: #ECEFF3;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-body: #4B5563;
+      --ink-muted: #64748B;
+      --ink-subtle: #94A3B8;
+      --navy: #1E293B;
+      --navy-hover: #0F172A;
+      --crimson: #C8102E;
+      --crimson-hover: #A00C24;
+      --crimson-soft: #FEF2F2;
+      --crimson-border: #FECACA;
+      --green: #166534;
+      --green-soft: #ECFDF5;
+      --green-strong: #16A34A;
+      --amber: #92400E;
+      --amber-soft: #FFFBEB;
+      --blue: #1E40AF;
+      --blue-soft: #EFF6FF;
+      --red-text: #991B1B;
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-xs: 6px;
+    }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .font-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* Header (3-zone contract) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .topnav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-body);
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .topnav-link:hover { color: var(--ink); }
+    .topnav-link.active {
+      color: var(--ink);
+      border-bottom-color: var(--crimson);
+    }
+
+    /* Mobile quick strip (non-sticky) */
+    .mobile-strip {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-strip-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .mobile-tabs {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mobile-tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-body);
+      padding: 7px 10px;
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .mobile-tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .mobile-drawer-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    /* Main 3-column grid */
+    .workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 28px 24px 40px;
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .sidebar-left {
+      width: 264px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 88px;
+    }
+
+    .sidebar-right {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 88px;
+    }
+
+    .main-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 24px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 16px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: var(--radius-sm); }
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-navy:hover { background: var(--navy-hover); }
+    .btn-crimson { background: var(--crimson); color: #FFFFFF; }
+    .btn-crimson:hover { background: var(--crimson-hover); }
+    .btn-green { background: var(--green); color: #FFFFFF; }
+    .btn-green:hover { background: #14532D; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--surface-muted); color: var(--ink); }
+    .btn-soft {
+      background: var(--bg);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-soft:hover { background: var(--surface-hover); }
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--crimson);
+      padding: 8px 12px;
+    }
+    .btn-danger-ghost:hover { background: var(--crimson-soft); }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 6px;
+      border-radius: var(--radius-xs);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .icon-btn:hover { color: var(--crimson); background: var(--crimson-soft); }
+    .icon-btn-neutral:hover { color: var(--ink); background: var(--bg); }
+
+    /* Form Controls */
+    .label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.08);
+    }
+
+    .textarea { resize: vertical; line-height: 1.5; }
+    .input-sm { padding: 6px 10px; font-size: 12px; }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .span-2 { grid-column: span 2; }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .section-title { font-size: 26px; font-weight: 600; color: var(--ink); }
+    .section-subtitle { font-size: 14px; color: var(--ink-muted); margin-top: 4px; line-height: 1.5; }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-head-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .card-head-title h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Segmented controls & filter bars */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .segmented-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-xs);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .segmented-btn:hover { color: var(--ink); }
+    .segmented-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
+    }
+
+    .segmented-dark .segmented-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .filter-btn {
+      border: 0;
+      background: var(--bg);
+      color: var(--ink-body);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-xs);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover { color: var(--ink); }
+    .filter-btn.active { background: var(--navy); color: #FFFFFF; }
+
+    /* Quiet inline metadata */
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .meta-accent { font-weight: 600; color: var(--crimson); }
+    .meta-strong { font-weight: 600; color: var(--ink); }
+
+    /* List dividers */
+    .list-divide > * {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .list-divide > *:last-child { border-bottom: 0; padding-bottom: 0; }
+    .list-divide > *:first-child { padding-top: 12px; }
+
+    /* Hero Masthead & Waving Turkish Flag */
+    .hero-card {
+      text-align: center;
+      padding: 36px 28px;
+    }
+
+    .flag-wrap {
+      display: inline-flex;
+      align-items: flex-start;
+      user-select: none;
+      margin-bottom: 22px;
+    }
+
+    .flag-pole {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      margin-right: -1px;
+      z-index: 2;
+    }
+
+    .flag-finial {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #F8E5A0, #B8860B 72%, #6E4F05 100%);
+    }
+
+    .flag-shaft {
+      width: 5px;
+      height: 186px;
+      border-radius: 0 0 2px 2px;
+      background: linear-gradient(90deg, #9CA3AF 0%, #E5E7EB 38%, #6B7280 78%, #374151 100%);
+    }
+
+    .flag-canvas {
+      position: relative;
+      width: 240px;
+      height: 160px;
+      margin-top: 4px;
+      filter: drop-shadow(0 8px 16px rgba(17, 24, 39, 0.16));
+    }
+
+    .flag-slices {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+    }
+
+    .flag-slice {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      flex-shrink: 0;
+      animation: flag-wave-slice 2.8s ease-in-out infinite;
+      will-change: transform, filter;
+    }
+
+    .flag-slice-inner {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+    }
+
+    .flag-sheen-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .flag-sheen {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 34%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.13) 50%, transparent 100%);
+      animation: flag-sheen 4.4s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes flag-wave-slice {
+      0%, 100% { transform: translateY(0px) scaleY(1); filter: brightness(1); }
+      50% { transform: translateY(var(--wave-amp, -3px)) scaleY(1.015); filter: brightness(var(--wave-light, 1.07)); }
+    }
+
+    @keyframes flag-sheen {
+      0% { transform: translateX(-110%) skewX(-14deg); }
+      100% { transform: translateX(310%) skewX(-14deg); }
+    }
+
+    @keyframes picker-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+
+    .picker-selected { animation: picker-pulse 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flag-slice, .flag-sheen, .picker-selected { animation: none !important; }
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      margin: 10px auto 0;
+      max-width: 560px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-body);
+    }
+
+    .hero-meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Summary Strip */
+    .summary-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: hidden;
+    }
+
+    .summary-cell {
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 20px;
+      border-right: 1px solid var(--border);
+      transition: background-color 0.15s ease;
+    }
+    .summary-cell:last-child { border-right: 0; }
+    .summary-cell:hover { background: var(--surface-muted); }
+    .summary-label { font-size: 12px; font-weight: 500; color: var(--ink-muted); }
+    .summary-value { font-family: var(--font-mono); font-size: 26px; font-weight: 600; color: var(--ink); margin-top: 6px; }
+    .summary-sub { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+
+    /* Tracking Table */
+    .table-wrap { overflow-x: auto; margin-top: 18px; }
+    .track-table { width: 100%; min-width: 640px; border-collapse: collapse; }
+    .track-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .track-table th.center, .track-table td.center { text-align: center; }
+    .track-table th.right, .track-table td.right { text-align: right; }
+    .track-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 13px;
+    }
+    .track-table tbody tr:hover { background: var(--surface-muted); }
+    .status-cell-btn {
+      width: 100%;
+      min-width: 58px;
+      border: 0;
+      border-radius: var(--radius-xs);
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      transition: box-shadow 0.14s ease;
+    }
+    .status-cell-btn.editable:hover { box-shadow: 0 0 0 1px rgba(30, 41, 59, 0.35); }
+    .st-bos { background: var(--surface-muted); color: var(--ink-subtle); }
+    .st-ok { background: var(--green-soft); color: var(--green); }
+    .st-bad { background: var(--crimson-soft); color: var(--red-text); }
+    .st-warn { background: var(--amber-soft); color: var(--amber); }
+    .st-info { background: var(--blue-soft); color: var(--blue); }
+
+    /* Participation Picker */
+    .picker-stage {
+      margin-top: 20px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+    }
+    .picker-display {
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 18px 0;
+    }
+    .picker-name {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stu-tile {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .stu-tile.raised {
+      border-color: rgba(30, 41, 59, 0.35);
+      background: #F8FAFC;
+    }
+    .stu-tile.spinning {
+      border-color: var(--navy);
+      background: #F1F5F9;
+    }
+    .stu-tile.selected {
+      border-color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+    .stu-tile-main {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 0;
+    }
+    .stu-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .stu-meta {
+      margin-top: 5px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .stu-hand { color: var(--crimson); font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
+
+    /* Clock & Quote */
+    .clock-digital {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .quote-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .quote-footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Row layout helpers */
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .item-body { flex: 1; min-width: 0; }
+    .item-title { font-size: 16px; font-weight: 600; color: var(--ink); margin-top: 5px; }
+    .item-text { font-size: 14px; line-height: 1.55; color: var(--ink-body); margin-top: 5px; white-space: pre-line; }
+    .item-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+    .inline-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .form-box {
+      margin-top: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pre-preview {
+      margin-top: 10px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    /* Game Sidebar list */
+    .game-link-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: color 0.15s ease;
+    }
+    .game-link:hover .game-link-title { color: var(--crimson); }
+    .game-link-title span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: auto;
+    }
+    .site-footer-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      border: 0;
+      background: transparent;
+      color: var(--ink-body);
+      font-size: 12px;
+      padding: 0;
+    }
+    .footer-link:hover { color: var(--ink); text-decoration: underline; }
+
+    /* Modal & Slide-over drawers */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(17, 24, 39, 0.42);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.left { justify-content: flex-start; align-items: stretch; padding: 0; }
+    .overlay.right { justify-content: flex-end; align-items: stretch; padding: 0; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(17, 24, 39, 0.22);
+    }
+    .drawer-box {
+      width: 100%;
+      max-width: 320px;
+      height: 100%;
+      overflow-y: auto;
+      background: var(--bg);
+      padding: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 60;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      color: #FFFFFF;
+      background: var(--navy);
+      box-shadow: 0 10px 28px rgba(17, 24, 39, 0.25);
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.success { background: var(--green); }
+    .toast.error { background: var(--red-text); }
+
+    .error-text { color: var(--crimson); font-size: 12px; font-weight: 500; }
+    .empty-state { padding: 34px 16px; text-align: center; }
+    .empty-title { font-size: 14px; font-weight: 600; color: var(--ink-secondary); }
+    .empty-sub { font-size: 12px; color: var(--ink-muted); margin-top: 6px; line-height: 1.5; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1279px) {
+      .sidebar-left, .sidebar-right { display: none; }
+      .mobile-strip { display: block; }
+    }
+
+    @media (max-width: 960px) {
+      .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 767px) {
+      .topbar-inner { padding: 0 16px; gap: 16px; }
+      .topnav { display: none; }
+      .mobile-tabs { display: flex; }
+      .workspace { padding: 20px 16px 32px; }
+      .card { padding: 18px; }
+      .hero-card { padding: 26px 16px; }
+      .flag-canvas { width: 198px; height: 132px; }
+      .flag-shaft { height: 156px; }
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .summary-cell:nth-child(2) { border-right: 0; }
+      .summary-cell:nth-child(1), .summary-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+      .span-2 { grid-column: span 1; }
+      .item-row { flex-direction: column; }
+      .item-actions { flex-direction: row; align-items: center; }
+    }
+
+    @media (max-width: 480px) {
+      .roster-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <noscript>
+    <div style="padding:24px;font-family:sans-serif;text-align:center;">
+      Bu portalı görüntülemek için tarayıcınızda JavaScript etkinleştirilmelidir.
+    </div>
+  </noscript>
+
+  <div id="app"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ============================================================
+       Sabitler ve Yardımcı Araçlar (Saf HTML / JavaScript)
+       ============================================================ */
+    var STORAGE_KEY = 'muallim_defteri_html_v1';
+    var LAST_QUOTE_KEY = 'muallim_defteri_last_quote_id';
+    var ADMIN_SESSION_KEY = 'muallim_defteri_admin_session';
+    var ADMIN_USER = 'burak';
+    var ADMIN_PASS = '123456';
+    var MAX_FILE_BYTES = 1.5 * 1024 * 1024;
+
+    var NAV_ITEMS = [
+      { id: 'ozet', label: 'Özet' },
+      { id: 'takip', label: 'Takip' },
+      { id: 'odevler', label: 'Ödevler' },
+      { id: 'soz-hakki', label: 'Söz Hakkı' },
+      { id: 'plan-not', label: 'Plan & Not' }
+    ];
+
+    var WEEK_DAYS = [
+      { key: 'pazartesi', label: 'Pazartesi', short: 'Pzt' },
+      { key: 'sali', label: 'Salı', short: 'Sal' },
+      { key: 'carsamba', label: 'Çarşamba', short: 'Çar' },
+      { key: 'persembe', label: 'Perşembe', short: 'Per' },
+      { key: 'cuma', label: 'Cuma', short: 'Cum' }
+    ];
+
+    var SUBJECT_OPTIONS = [
+      'Türkçe', 'Matematik', 'Fen Bilimleri', 'Sosyal Bilgiler', 'İngilizce',
+      'Bilişim Teknolojileri', 'Din Kültürü', 'Görsel Sanatlar', 'Müzik', 'Genel'
+    ];
+
+    var GAME_CATEGORIES = [
+      'Matematik', 'Türkçe', 'Zekâ & Mantık', 'Fen Bilimleri', 'İngilizce', 'Genel Kültür'
+    ];
+
+    var BUILTIN_QUOTES = [
+      { id: 'q-1', text: 'Hayatta en hakiki mürşit ilimdir, fendir.', author: 'Mustafa Kemal Atatürk', source: 'Samsun Konuşması, 1924' },
+      { id: 'q-2', text: 'İlim ilim bilmektir, ilim kendin bilmektir. Sen kendini bilmezsin, ya nice okumaktır.', author: 'Yunus Emre', source: 'Divan' },
+      { id: 'q-3', text: 'Çocukları sevin, onlara güvenin; her birinin içinde keşfedilmeyi bekleyen bir dünya vardır.', author: 'Sabahattin Ali', source: 'Mektuplar ve Yazılar' },
+      { id: 'q-4', text: 'Kitaplar, hiç solmayan çiçekler ve hiç susmayan yol arkadaşlarıdır.', author: 'Cemil Meriç', source: 'Bu Ülke' },
+      { id: 'q-5', text: 'Okumak, insanı başka çağların ve başka ruhların misafiri yapar.', author: 'Ahmet Hamdi Tanpınar', source: 'Beş Şehir' },
+      { id: 'q-6', text: 'Bir insanı sevmekle başlar her şey.', author: 'Sait Faik Abasıyanık', source: 'Alemdağ\'da Var Bir Yılan' },
+      { id: 'q-7', text: 'Güzel günler göreceğiz çocuklar, güneşli günler göreceğiz.', author: 'Nâzım Hikmet', source: 'Şiirler' },
+      { id: 'q-8', text: 'Ağlasam sesimi duyar mısınız, mısralarımda; dokunabilir misiniz, gözyaşlarıma, ellerinizle?', author: 'Orhan Veli Kanık', source: 'Anlatamıyorum' },
+      { id: 'q-9', text: 'Eğitim, yalnız bilgi yüklemek değil; düşünmeyi, sormayı ve insan kalmayı öğretmektir.', author: 'Peyami Safa', source: 'Eğitim Yazıları' },
+      { id: 'q-10', text: 'İnsan, ne kadar okursa o kadar azaldığını zanneder; oysa o kadar derinleşir.', author: 'Oğuz Atay', source: 'Tutunamayanlar' },
+      { id: 'q-11', text: 'Umutsuz durumlar yoktur, umutsuz insanlar vardır. Ben hiçbir zaman umudumu yitirmedim.', author: 'Mustafa Kemal Atatürk', source: 'Söylev ve Demeçler' },
+      { id: 'q-12', text: 'Bir kelime, bir cümle, bir kitap; insanın bütün bakış açısını değiştirmeye yeter.', author: 'Yaşar Kemal', source: 'Söyleşiler' },
+      { id: 'q-13', text: 'Çalışmak, insanı ümitsizlikten kurtaran ve geleceği aydınlatan en sağlam anahtardır.', author: 'Reşat Nuri Güntekin', source: 'Çalıkuşu' },
+      { id: 'q-14', text: 'Öğretmen, bir mum gibidir; kendini tüketerek başkalarına ışık verir.', author: 'Nurettin Topçu', source: 'Türkiye\'nin Maarif Davası' },
+      { id: 'q-15', text: 'Ya olduğun gibi görün, ya göründüğün gibi ol.', author: 'Mevlânâ Celâleddîn-i Rûmî', source: 'Mesnevî' },
+      { id: 'q-16', text: 'Güneş gibi ol şefkatte, merhamette. Gece gibi ol ayıpları örtmekte.', author: 'Mevlânâ Celâleddîn-i Rûmî', source: 'Rubâîler' },
+      { id: 'q-17', text: 'Sevgiyle yoğrulan bir sınıf, geleceğin en sağlam temelidir.', author: 'Halide Edib Adıvar', source: 'Eğitim Notları' },
+      { id: 'q-18', text: 'Fikri hür, vicdanı hür, irfanı hür nesiller yetiştirmek en yüce görevdir.', author: 'Tevfik Fikret', source: 'Ferda' },
+      { id: 'q-19', text: 'Yorulmadan yürümeyi seçenler, menzile herkesten önce varır.', author: 'Mehmet Akif Ersoy', source: 'Safahat' },
+      { id: 'q-20', text: 'İki şey vardır ki insanı büyütür: sabırla okumak ve dürüstlükle yaşamak.', author: 'Cahit Zarifoğlu', source: 'Yaşamak' },
+      { id: 'q-21', text: 'Gökyüzüne bakmayı unutmayan çocukların hayalleri hiçbir zaman daralmaz.', author: 'Turgut Uyar', source: 'Büyük Saat' },
+      { id: 'q-22', text: 'Bütün renkler hızla kirleniyordu, birinciliği beyaza verdiler.', author: 'Özdemir Asaf', source: 'Dokuza Kadar On' },
+      { id: 'q-23', text: 'Bazen bir insanın bir cümlesi, bütün bir kış boyunca insanı ısıtabilir.', author: 'Cemal Süreya', source: 'Günlükler' },
+      { id: 'q-24', text: 'Küçük adımlarla her gün ilerlemek, büyük sıçramaları beklemekten çok daha etkilidir.', author: 'Aziz Nesin', source: 'Anılar ve Denemeler' },
+      { id: 'q-25', text: 'Bilgi paylaşıldıkça eksilmez, aksine yeni filizler vererek çoğalır.', author: 'Refik Halit Karay', source: 'Memleket Yazıları' },
+      { id: 'q-26', text: 'Gelecek, bugün merak edip soru soran öğrencilerin ellerinde şekillenecektir.', author: 'İlber Ortaylı', source: 'Bir Ömür Nasıl Yaşanır?' }
+    ];
+
+    var ATTENDANCE_CYCLE = ['bos', 'var', 'yok', 'izinli', 'gec'];
+    var HOMEWORK_CYCLE = ['bos', 'yapildi', 'eksik', 'yapilmadi'];
+
+    var ATTENDANCE_META = {
+      bos: { label: 'Girilmedi', short: '—', cls: 'st-bos' },
+      var: { label: 'Var', short: 'Var', cls: 'st-ok' },
+      yok: { label: 'Yok', short: 'Yok', cls: 'st-bad' },
+      izinli: { label: 'İzinli', short: 'İzin', cls: 'st-warn' },
+      gec: { label: 'Geç', short: 'Geç', cls: 'st-info' }
+    };
+
+    var HOMEWORK_META = {
+      bos: { label: 'Girilmedi', short: '—', cls: 'st-bos' },
+      yapildi: { label: 'Yapıldı', short: 'Tam', cls: 'st-ok' },
+      eksik: { label: 'Eksik', short: 'Eksik', cls: 'st-warn' },
+      yapilmadi: { label: 'Yapılmadı', short: 'Yok', cls: 'st-bad' }
+    };
+
+    /* Minimal inline SVG icons */
+    var ICONS = {
+      gamepad: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>',
+      clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+      book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      shield: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>',
+      plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+      x: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+      trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+      external: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+      refresh: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
+      calendarPlus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><line x1="19" x2="19" y1="16" y2="22"/><line x1="16" x2="22" y1="19" y2="19"/></svg>',
+      download: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+      upload: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>',
+      arrowRight: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+      pin: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="17" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>',
+      chevLeft: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+      chevRight: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+      hand: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>',
+      shuffle: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>',
+      check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+      checkCircle: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+      circle: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>',
+      file: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
+      logout: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>',
+      reset: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>'
+    };
+
+    function esc(val) {
+      return String(val == null ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function genId(prefix) {
+      return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function offsetDate(days) {
+      var d = new Date();
+      d.setDate(d.getDate() + days);
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    function formatDateTr(iso) {
+      try {
+        var d = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(iso + 'T12:00:00') : new Date(iso);
+        if (isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+      } catch (e) { return String(iso); }
+    }
+
+    function formatShortDateTr(dateStr) {
+      try {
+        var d = /^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? new Date(dateStr + 'T12:00:00') : new Date(dateStr);
+        if (isNaN(d.getTime())) return String(dateStr);
+        return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', weekday: 'short' });
+      } catch (e) { return String(dateStr); }
+    }
+
+    function maskSurname(raw) {
+      var clean = String(raw || '').trim();
+      if (!clean) return '***';
+      if (clean.indexOf('*') !== -1) return clean;
+      return clean.charAt(0).toLocaleUpperCase('tr-TR') + '***';
+    }
+
+    function sanitizeUrl(raw) {
+      var t = String(raw || '').trim();
+      if (!t) return null;
+      var cand = /^https?:\/\//i.test(t) ? t : 'https://' + t;
+      try {
+        var u = new URL(cand);
+        return (u.protocol === 'http:' || u.protocol === 'https:') ? u.toString() : null;
+      } catch (e) { return null; }
+    }
+
+    function buildGoogleCalUrl(hw) {
+      var datePart = String(hw.dueDate || '').replace(/-/g, '');
+      var timeClean = String(hw.dueTime || '18:00').replace(':', '').padEnd(4, '0').slice(0, 4);
+      var h = parseInt(timeClean.slice(0, 2), 10) || 18;
+      var m = parseInt(timeClean.slice(2, 4), 10) || 0;
+      var startStr = datePart + 'T' + String(h).padStart(2, '0') + String(m).padStart(2, '0') + '00';
+      var endStr = datePart + 'T' + String(Math.min(h + 1, 23)).padStart(2, '0') + String(m).padStart(2, '0') + '00';
+      var details = ['Ders: ' + hw.subject, hw.description, hw.reminderNote ? 'Not: ' + hw.reminderNote : '', 'Muallim Defteri — Sınıf ve Ödev Portalı'].filter(Boolean).join('\n\n');
+      var params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: '[' + hw.subject + '] ' + hw.title,
+        dates: startStr + '/' + endStr,
+        details: details,
+        ctz: 'Europe/Istanbul'
+      });
+      return 'https://calendar.google.com/calendar/render?' + params.toString();
+    }
+
+    function downloadText(filename, content, mime) {
+      var blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadDataUrl(filename, dataUrl) {
+      var a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function downloadIcs(hw) {
+      var datePart = String(hw.dueDate || '').replace(/-/g, '');
+      var timeClean = String(hw.dueTime || '18:00').replace(':', '').padEnd(4, '0').slice(0, 4);
+      var h = parseInt(timeClean.slice(0, 2), 10) || 18;
+      var m = parseInt(timeClean.slice(2, 4), 10) || 0;
+      var startStr = datePart + 'T' + String(h).padStart(2, '0') + String(m).padStart(2, '0') + '00';
+      var endStr = datePart + 'T' + String(Math.min(h + 1, 23)).padStart(2, '0') + String(m).padStart(2, '0') + '00';
+      var escIcs = function (s) { return String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;'); };
+      var ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Muallim Defteri//TR', 'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT', 'UID:' + hw.id + '@muallim-defteri',
+        'DTSTART;TZID=Europe/Istanbul:' + startStr,
+        'DTEND;TZID=Europe/Istanbul:' + endStr,
+        'SUMMARY:' + escIcs('[' + hw.subject + '] ' + hw.title),
+        'DESCRIPTION:' + escIcs(hw.description + (hw.reminderNote ? '\nNot: ' + hw.reminderNote : '')),
+        'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:' + escIcs('Ödev Hatırlatması: ' + hw.title), 'END:VALARM',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      downloadText('odev-' + hw.dueDate + '.ics', ics, 'text/calendar;charset=utf-8');
+    }
+
+    /* ============================================================
+       Başlangıç Verileri (10 Takipli + 10 Ek = 20 Öğrenci)
+       ============================================================ */
+    function createSeedData() {
+      var nowIso = new Date().toISOString();
+      return {
+        version: 1,
+        currentWeek: 1,
+        students: [
+          { id: 'stu-01', firstName: 'Efe', maskedSurname: 'K***', number: 101, grade: '6-A', trackedWeekly: true, handRaised: true, spokenCount: 1 },
+          { id: 'stu-02', firstName: 'Zeynep', maskedSurname: 'Y***', number: 102, grade: '6-A', trackedWeekly: true, handRaised: false, spokenCount: 2 },
+          { id: 'stu-03', firstName: 'Kerem', maskedSurname: 'A***', number: 103, grade: '6-A', trackedWeekly: true, handRaised: true, spokenCount: 0 },
+          { id: 'stu-04', firstName: 'Elif', maskedSurname: 'D***', number: 104, grade: '6-A', trackedWeekly: true, handRaised: false, spokenCount: 1 },
+          { id: 'stu-05', firstName: 'Mert', maskedSurname: 'Ö***', number: 105, grade: '6-A', trackedWeekly: true, handRaised: true, spokenCount: 0 },
+          { id: 'stu-06', firstName: 'Asya', maskedSurname: 'Ş***', number: 106, grade: '6-A', trackedWeekly: true, handRaised: false, spokenCount: 1 },
+          { id: 'stu-07', firstName: 'Yusuf', maskedSurname: 'Ç***', number: 107, grade: '6-A', trackedWeekly: true, handRaised: false, spokenCount: 0 },
+          { id: 'stu-08', firstName: 'Defne', maskedSurname: 'T***', number: 108, grade: '6-A', trackedWeekly: true, handRaised: true, spokenCount: 0 },
+          { id: 'stu-09', firstName: 'Emir', maskedSurname: 'B***', number: 109, grade: '6-A', trackedWeekly: true, handRaised: false, spokenCount: 2 },
+          { id: 'stu-10', firstName: 'Nehir', maskedSurname: 'G***', number: 110, grade: '6-A', trackedWeekly: true, handRaised: false, spokenCount: 1 },
+          { id: 'stu-11', firstName: 'Arda', maskedSurname: 'S***', number: 111, grade: '6-A', trackedWeekly: false, handRaised: true, spokenCount: 0 },
+          { id: 'stu-12', firstName: 'Eylül', maskedSurname: 'M***', number: 112, grade: '6-A', trackedWeekly: false, handRaised: false, spokenCount: 1 },
+          { id: 'stu-13', firstName: 'Çınar', maskedSurname: 'E***', number: 113, grade: '6-A', trackedWeekly: false, handRaised: false, spokenCount: 0 },
+          { id: 'stu-14', firstName: 'Mira', maskedSurname: 'P***', number: 114, grade: '6-A', trackedWeekly: false, handRaised: true, spokenCount: 0 },
+          { id: 'stu-15', firstName: 'Kuzey', maskedSurname: 'H***', number: 115, grade: '6-A', trackedWeekly: false, handRaised: false, spokenCount: 1 },
+          { id: 'stu-16', firstName: 'Ada', maskedSurname: 'N***', number: 116, grade: '6-A', trackedWeekly: false, handRaised: true, spokenCount: 0 },
+          { id: 'stu-17', firstName: 'Doruk', maskedSurname: 'V***', number: 117, grade: '6-A', trackedWeekly: false, handRaised: false, spokenCount: 0 },
+          { id: 'stu-18', firstName: 'Lina', maskedSurname: 'C***', number: 118, grade: '6-A', trackedWeekly: false, handRaised: false, spokenCount: 2 },
+          { id: 'stu-19', firstName: 'Alp', maskedSurname: 'R***', number: 119, grade: '6-A', trackedWeekly: false, handRaised: true, spokenCount: 0 },
+          { id: 'stu-20', firstName: 'İpek', maskedSurname: 'U***', number: 120, grade: '6-A', trackedWeekly: false, handRaised: false, spokenCount: 1 }
+        ],
+        weeklyTracking: {
+          'week-1': {
+            entries: {
+              'stu-01_pazartesi': { attendance: 'var', homework: 'yapildi' },
+              'stu-01_sali': { attendance: 'var', homework: 'yapildi' },
+              'stu-01_carsamba': { attendance: 'var', homework: 'eksik' },
+              'stu-02_pazartesi': { attendance: 'var', homework: 'yapildi' },
+              'stu-02_sali': { attendance: 'var', homework: 'yapildi' },
+              'stu-02_carsamba': { attendance: 'var', homework: 'yapildi' },
+              'stu-03_pazartesi': { attendance: 'var', homework: 'yapildi' },
+              'stu-03_sali': { attendance: 'gec', homework: 'eksik' },
+              'stu-03_carsamba': { attendance: 'var', homework: 'yapildi' },
+              'stu-04_pazartesi': { attendance: 'var', homework: 'yapildi' },
+              'stu-04_sali': { attendance: 'var', homework: 'yapildi' },
+              'stu-04_carsamba': { attendance: 'izinli', homework: 'bos' },
+              'stu-05_pazartesi': { attendance: 'yok', homework: 'yapilmadi' },
+              'stu-05_sali': { attendance: 'var', homework: 'eksik' },
+              'stu-05_carsamba': { attendance: 'var', homework: 'yapildi' },
+              'stu-06_pazartesi': { attendance: 'var', homework: 'yapildi' },
+              'stu-06_sali': { attendance: 'var', homework: 'yapildi' },
+              'stu-06_carsamba': { attendance: 'var', homework: 'yapildi' },
+              'stu-07_pazartesi': { attendance: 'var', homework: 'eksik' },
+              'stu-07_sali': { attendance: 'var', homework: 'yapildi' },
+              'stu-07_carsamba': { attendance: 'var', homework: 'yapildi' },
+              'stu-08_pazartesi': { attendance: 'var', homework: 'yapildi' },
+              'stu-08_sali': { attendance: 'var', homework: 'yapildi' },
+              'stu-08_carsamba': { attendance: 'gec', homework: 'yapildi' },
+              'stu-09_pazartesi': { attendance: 'var', homework: 'yapildi' },
+              'stu-09_sali': { attendance: 'var', homework: 'yapildi' },
+              'stu-09_carsamba': { attendance: 'var', homework: 'yapildi' },
+              'stu-10_pazartesi': { attendance: 'var', homework: 'yapildi' },
+              'stu-10_sali': { attendance: 'izinli', homework: 'bos' },
+              'stu-10_carsamba': { attendance: 'var', homework: 'yapildi' }
+            },
+            note: '1. hafta genel katılım yüksek. Çarşamba günü kesir problemleri pekiştirme çalışması yapıldı.'
+          }
+        },
+        homeworks: [
+          {
+            id: 'hw-1',
+            title: 'Kesirlerle Toplama ve Çıkarma Çalışma Kâğıdı',
+            subject: 'Matematik',
+            dueDate: offsetDate(2),
+            dueTime: '18:00',
+            weekNumber: 1,
+            description: 'Ders kitabı sayfa 48–50 arasındaki 1’den 12’ye kadar olan alıştırmalar deftere çözülecektir.',
+            reminderNote: 'Teslimden bir gün önce işlemleri kontrol etmeyi unutmayın.',
+            createdAt: nowIso
+          },
+          {
+            id: 'hw-2',
+            title: 'Okuma Günlüğü: Haftalık Kitap Özeti',
+            subject: 'Türkçe',
+            dueDate: offsetDate(4),
+            dueTime: '20:00',
+            weekNumber: 1,
+            description: 'Bu hafta okunan öykü veya romandan seçilen bir bölümün ana fikri ve en sevilen alıntı yazılacaktır.',
+            reminderNote: 'En az 1 paragraf yorum ekleyiniz.',
+            createdAt: nowIso
+          },
+          {
+            id: 'hw-3',
+            title: 'Güneş Sistemi Gezegen Kartları Hazırlığı',
+            subject: 'Fen Bilimleri',
+            dueDate: offsetDate(6),
+            dueTime: '17:00',
+            weekNumber: 1,
+            description: 'İki gezegen seçilerek uzaklık, sıcaklık ve uydu sayıları karşılaştırmalı kart hâlinde getirilecektir.',
+            createdAt: nowIso
+          }
+        ],
+        games: [],
+        lessonPlans: [
+          {
+            id: 'lp-1', weekNumber: 1, day: 'pazartesi', lessonHour: '1. Ders', subject: 'Türkçe',
+            topic: 'Metinde Ana Fikir ve Yardımcı Fikirler',
+            objectives: 'Öğrenci, okuduğu metnin konusunu ve ana fikrini ayırt ederek örneklerle açıklar.',
+            notes: 'Örnek kısa hikâye akıllı tahtadan okunacak.', completed: true, createdAt: nowIso
+          },
+          {
+            id: 'lp-2', weekNumber: 1, day: 'sali', lessonHour: '2. Ders', subject: 'Matematik',
+            topic: 'Paydaları Eşit Olmayan Kesirlerde İşlemler',
+            objectives: 'Farklı paydalı kesirleri genişletme ve sadeleştirme yoluyla toplar ve çıkarır.',
+            notes: 'Grup etkinliği: kesir şeritleri ile modelleme.', completed: true, createdAt: nowIso
+          },
+          {
+            id: 'lp-3', weekNumber: 1, day: 'carsamba', lessonHour: '3. Ders', subject: 'Fen Bilimleri',
+            topic: 'Güneş Sistemi ve Tutulmalar',
+            objectives: 'Gezegenleri Güneş’e olan uzaklıklarına ve yapılarına göre sınıflandırır.',
+            notes: 'Video ve şema incelemesi sonrası defter özeti.', completed: false, createdAt: nowIso
+          },
+          {
+            id: 'lp-4', weekNumber: 1, day: 'persembe', lessonHour: '4. Ders', subject: 'Sosyal Bilgiler',
+            topic: 'Kültürümüz ve Birlikte Yaşama',
+            objectives: 'Toplumsal dayanışma ve kültürel değerlerin günlük yaşamdaki yerini tartışır.',
+            notes: 'Öğrencilerden kısa söz hakkı değerlendirmesi.', completed: false, createdAt: nowIso
+          }
+        ],
+        resources: [
+          {
+            id: 'res-1', title: 'Haftalık Kesir Çalışma Notu (Özet)', subject: 'Matematik', kind: 'not',
+            description: 'Payda eşitleme adımları:\n1. Küçük paydayı büyüğüne eşitleyecek çarpanı bulun.\n2. Hem payı hem paydayı aynı sayı ile çarpın.\n3. Paydalar eşitlenince payları toplayın veya çıkarın.\n4. Sonucu mümkünse sadeleştirin.',
+            createdAt: nowIso
+          },
+          {
+            id: 'res-2', title: 'Türkçe Paragraf Çözme İpuçları', subject: 'Türkçe', kind: 'not',
+            description: 'Soru kökünü dikkatle okuyun, olumsuz ifadelere ("değildir", "ulaşılamaz") özen gösterin. Ana fikir genellikle giriş veya sonuç cümlelerinde yoğunlaşır.',
+            createdAt: nowIso
+          }
+        ],
+        announcements: [
+          {
+            id: 'ann-1', title: 'Yeni Dönem Sınıf Portalına Hoş Geldiniz',
+            content: 'Haftalık ödevlerimizi, ders planlarımızı ve kaynaklarımızı bu portal üzerinden güncel olarak takip edebilirsiniz. Ödevlerin yanındaki "Google Takvime Ekle" bağlantısıyla telefonunuza hatırlatıcı kurabilirsiniz.',
+            author: 'Burak Turgut & Canan Yakut', pinned: true, createdAt: nowIso
+          }
+        ],
+        customQuotes: []
+      };
+    }
+
+    function loadData() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createSeedData();
+        var parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.students)) return createSeedData();
+        var seed = createSeedData();
+        return {
+          version: 1,
+          currentWeek: parsed.currentWeek || 1,
+          students: parsed.students,
+          weeklyTracking: parsed.weeklyTracking || seed.weeklyTracking,
+          homeworks: Array.isArray(parsed.homeworks) ? parsed.homeworks : seed.homeworks,
+          games: Array.isArray(parsed.games) ? parsed.games : [],
+          lessonPlans: Array.isArray(parsed.lessonPlans) ? parsed.lessonPlans : seed.lessonPlans,
+          resources: Array.isArray(parsed.resources) ? parsed.resources : seed.resources,
+          announcements: Array.isArray(parsed.announcements) ? parsed.announcements : seed.announcements,
+          customQuotes: Array.isArray(parsed.customQuotes) ? parsed.customQuotes : []
+        };
+      } catch (e) { return createSeedData(); }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+      } catch (e) {
+        notify('Tarayıcı depolama alanı dolu. Büyük ekli dosyaları kaldırıp tekrar deneyin.', 'error');
+      }
+    }
+
+    function loadAdmin() {
+      try { return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true'; } catch (e) { return false; }
+    }
+
+    function saveAdmin(val) {
+      try {
+        if (val) sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+        else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (e) {}
+    }
+
+    function pickInitialQuoteId(customQuotes) {
+      var pool = (customQuotes || []).concat(BUILTIN_QUOTES);
+      var lastId = null;
+      try { lastId = localStorage.getItem(LAST_QUOTE_KEY); } catch (e) {}
+      var candidates = pool.length > 1 ? pool.filter(function (q) { return q.id !== lastId; }) : pool;
+      var picked = candidates[Math.floor(Math.random() * candidates.length)] || BUILTIN_QUOTES[0];
+      try { localStorage.setItem(LAST_QUOTE_KEY, picked.id); } catch (e) {}
+      return picked.id;
+    }
+
+    function readHashTab() {
+      try {
+        var h = window.location.hash.replace('#', '').trim();
+        for (var i = 0; i < NAV_ITEMS.length; i++) {
+          if (NAV_ITEMS[i].id === h) return h;
+        }
+      } catch (e) {}
+      return 'ozet';
+    }
+
+    /* ============================================================
+       Uygulama Durumu (State)
+       ============================================================ */
+    var initialData = loadData();
+    var state = {
+      data: initialData,
+      isAdmin: loadAdmin(),
+      activeTab: readHashTab(),
+      trackMode: 'odev',
+      showAddStudentTrack: false,
+      hwSubjectFilter: 'Tümü',
+      showAddHw: false,
+      poolFilter: 'hands',
+      isSpinning: false,
+      highlightedId: null,
+      selectedId: null,
+      showAddStudentPool: false,
+      planSubTab: 'planlar',
+      planWeekFilter: 'all',
+      showPlanForm: false,
+      previewPlanId: null,
+      pendingPlanAtt: null,
+      pendingResAtt: null,
+      resKind: 'baglanti',
+      showGameForm: false,
+      gameFormError: '',
+      showQuoteForm: false,
+      currentQuoteId: pickInitialQuoteId(initialData.customQuotes),
+      adminModalOpen: false,
+      adminError: '',
+      confirmReset: false,
+      mobileGamesOpen: false,
+      mobileRightOpen: false,
+      toast: null
+    };
+
+    var toastTimer = null;
+    var spinTimer = null;
+
+    function notify(text, tone) {
+      state.toast = { text: text, tone: tone || 'info' };
+      if (toastTimer) clearTimeout(toastTimer);
+      render();
+      toastTimer = setTimeout(function () {
+        state.toast = null;
+        render();
+      }, 3600);
+    }
+
+    function allQuotes() {
+      return state.data.customQuotes.concat(BUILTIN_QUOTES);
+    }
+
+    function getCurrentQuote() {
+      var pool = allQuotes();
+      for (var i = 0; i < pool.length; i++) {
+        if (pool[i].id === state.currentQuoteId) return pool[i];
+      }
+      return pool[0] || BUILTIN_QUOTES[0];
+    }
+
+    /* ============================================================
+       Türk Bayrağı (2893 Sayılı Kanun Oranlarıyla Dalgalanan)
+       ============================================================ */
+    function buildStarPoints(cx, cy, outerR, innerR) {
+      var pts = [];
+      for (var i = 0; i < 10; i++) {
+        var angle = (Math.PI / 180) * (180 + i * 36);
+        var r = i % 2 === 0 ? outerR : innerR;
+        pts.push((cx + r * Math.cos(angle)).toFixed(2) + ',' + (cy + r * Math.sin(angle)).toFixed(2));
+      }
+      return pts.join(' ');
+    }
+
+    var STAR_POINTS = buildStarPoints(175, 100, 25, 9.55);
+
+    function renderTurkishFlag() {
+      var slices = 26;
+      var flagSvg =
+        '<svg viewBox="0 0 300 200" width="100%" height="100%" style="display:block;" preserveAspectRatio="none" aria-hidden="true">' +
+        '<rect width="300" height="200" fill="#E30A17"/>' +
+        '<circle cx="100" cy="100" r="50" fill="#FFFFFF"/>' +
+        '<circle cx="112.5" cy="100" r="40" fill="#E30A17"/>' +
+        '<polygon points="' + STAR_POINTS + '" fill="#FFFFFF"/>' +
+        '</svg>';
+
+      var sliceHtml = '';
+      var widthPct = 100 / slices;
+      for (var i = 0; i < slices; i++) {
+        var progress = i / (slices - 1);
+        var amp = (0.4 + Math.pow(progress, 1.15) * 5.2).toFixed(2);
+        var delay = (-i * 0.12).toFixed(3);
+        var light = (1 + progress * 0.08).toFixed(3);
+        var shadeDark = (Math.max(0, Math.sin(i * 0.52)) * 0.08 * progress).toFixed(3);
+        var shadeLight = (Math.max(0, -Math.sin(i * 0.52)) * 0.07 * progress).toFixed(3);
+        sliceHtml +=
+          '<div class="flag-slice" style="width:calc(' + widthPct + '% + 1px);margin-right:' + (i === slices - 1 ? 0 : '-1px') + ';animation-delay:' + delay + 's;--wave-amp:-' + amp + 'px;--wave-light:' + light + ';">' +
+            '<div class="flag-slice-inner" style="width:' + (slices * 100) + '%;left:' + (-i * 100) + '%;">' + flagSvg + '</div>' +
+            '<div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,' + shadeDark + '),rgba(255,255,255,' + shadeLight + '));"></div>' +
+          '</div>';
+      }
+
+      return (
+        '<div class="flag-wrap" role="img" aria-label="Dalgalanan Türk Bayrağı">' +
+          '<div class="flag-pole"><div class="flag-finial"></div><div class="flag-shaft"></div></div>' +
+          '<div class="flag-canvas">' +
+            '<div class="flag-slices">' + sliceHtml + '</div>' +
+            '<div class="flag-sheen-wrap"><div class="flag-sheen"></div></div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    /* ============================================================
+       Canlı Analog & Dijital Saat
+       ============================================================ */
+    function buildClockSvg(now) {
+      var s = now.getSeconds();
+      var m = now.getMinutes() + s / 60;
+      var h = (now.getHours() % 12) + m / 60;
+      var ticks = '';
+      for (var i = 0; i < 12; i++) {
+        var rad = ((i * 30 - 90) * Math.PI) / 180;
+        var maj = i % 3 === 0;
+        var ri = maj ? 53 : 58;
+        var ro = 64;
+        ticks += '<line x1="' + (80 + ri * Math.cos(rad)).toFixed(1) + '" y1="' + (80 + ri * Math.sin(rad)).toFixed(1) +
+          '" x2="' + (80 + ro * Math.cos(rad)).toFixed(1) + '" y2="' + (80 + ro * Math.sin(rad)).toFixed(1) +
+          '" stroke="' + (maj ? '#111827' : '#94A3B8') + '" stroke-width="' + (maj ? 2.4 : 1.3) + '" stroke-linecap="round"/>';
+      }
+      return (
+        '<svg viewBox="0 0 160 160" width="144" height="144" style="display:block;margin:0 auto;" aria-hidden="true">' +
+          '<circle cx="80" cy="80" r="74" fill="#FFFFFF" stroke="#E2E6EC" stroke-width="1.5"/>' +
+          '<circle cx="80" cy="80" r="68" fill="#F8F9FB" stroke="#ECEFF3" stroke-width="1"/>' +
+          ticks +
+          '<line x1="80" y1="80" x2="80" y2="42" stroke="#111827" stroke-width="4" stroke-linecap="round" transform="rotate(' + (h * 30) + ' 80 80)"/>' +
+          '<line x1="80" y1="80" x2="80" y2="29" stroke="#374151" stroke-width="2.8" stroke-linecap="round" transform="rotate(' + (m * 6) + ' 80 80)"/>' +
+          '<line x1="80" y1="92" x2="80" y2="24" stroke="#C8102E" stroke-width="1.5" stroke-linecap="round" transform="rotate(' + (s * 6) + ' 80 80)"/>' +
+          '<circle cx="80" cy="80" r="4" fill="#111827"/>' +
+          '<circle cx="80" cy="80" r="1.8" fill="#C8102E"/>' +
+        '</svg>'
+      );
+    }
+
+    function updateClocksInPlace() {
+      var now = new Date();
+      var timeText = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      var dayText = now.toLocaleDateString('tr-TR', { weekday: 'long' });
+      var dateText = now.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+      var svgMarkup = buildClockSvg(now);
+      document.querySelectorAll('[data-clock-svg]').forEach(function (el) { el.innerHTML = svgMarkup; });
+      document.querySelectorAll('[data-clock-time]').forEach(function (el) { el.textContent = timeText; });
+      document.querySelectorAll('[data-clock-day]').forEach(function (el) { el.textContent = dayText; });
+      document.querySelectorAll('[data-clock-date]').forEach(function (el) { el.textContent = dateText; });
+    }
+
+    /* ============================================================
+       Görünüm Oluşturucular
+       ============================================================ */
+    function renderGamePanel(isMobile) {
+      var games = state.data.games;
+      var formHtml = '';
+      if (state.isAdmin && state.showGameForm) {
+        formHtml =
+          '<form data-form="add-game" class="form-box" style="margin-top:14px;padding-bottom:16px;">' +
+            '<div><label class="label">Oyun Adı</label><input class="input input-sm" name="title" placeholder="Örn: Kesir Yarışı" required /></div>' +
+            '<div><label class="label">Oyun Bağlantısı (URL)</label><input class="input input-sm" name="url" placeholder="https://..." required /></div>' +
+            '<div><label class="label">Kategori</label><select class="select input-sm" name="category">' +
+              GAME_CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('') +
+            '</select></div>' +
+            '<div><label class="label">Kısa Açıklama (İsteğe bağlı)</label><input class="input input-sm" name="description" placeholder="Nasıl oynanır?" /></div>' +
+            (state.gameFormError ? '<p class="error-text">' + esc(state.gameFormError) + '</p>' : '') +
+            '<button type="submit" class="btn btn-crimson btn-sm" style="width:100%;">Oyunu Kaydet</button>' +
+          '</form>';
+      }
+
+      var listHtml = '';
+      if (games.length === 0) {
+        listHtml =
+          '<div class="empty-state" style="padding:24px 8px;">' +
+            '<p class="empty-title">Henüz oyun eklenmedi</p>' +
+            '<p class="empty-sub">' +
+              (state.isAdmin
+                ? 'Yukarıdaki "Ekle" düğmesinden oyun adı ve bağlantısını paylaşabilirsiniz.'
+                : 'Öğretmenimiz yeni oyunlar eklediğinde burada görünecektir.') +
+            '</p>' +
+          '</div>';
+      } else {
+        listHtml = '<div class="list-divide" style="margin-top:10px;">' + games.map(function (g) {
+          return (
+            '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 0;">' +
+              '<a href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer" class="game-link" style="flex:1;min-width:0;">' +
+                '<div class="game-link-title"><span>' + esc(g.title) + '</span>' + ICONS.external + '</div>' +
+                '<p style="font-size:12px;color:var(--ink-muted);margin-top:2px;">' + esc(g.category) + '</p>' +
+                (g.description ? '<p style="font-size:12px;color:var(--ink-body);margin-top:4px;line-height:1.45;">' + esc(g.description) + '</p>' : '') +
+              '</a>' +
+              (state.isAdmin
+                ? '<button type="button" class="icon-btn" data-action="delete-game" data-id="' + esc(g.id) + '" title="Oyunu Kaldır" aria-label="Oyunu kaldır">' + ICONS.trash + '</button>'
+                : '') +
+            '</div>'
+          );
+        }).join('') + '</div>';
+      }
+
+      return (
+        '<div class="side-card">' +
+          '<div class="card-head">' +
+            '<div class="card-head-title"><span style="color:var(--crimson);display:inline-flex;">' + ICONS.gamepad + '</span><h2>Oyun Alanım</h2></div>' +
+            '<div style="display:flex;align-items:center;gap:4px;">' +
+              (state.isAdmin
+                ? '<button type="button" class="btn btn-navy btn-sm" data-action="toggle-game-form">' + (state.showGameForm ? ICONS.x + ' Kapat' : ICONS.plus + ' Ekle') + '</button>'
+                : '') +
+              (isMobile ? '<button type="button" class="icon-btn icon-btn-neutral" data-action="close-mobile-games" aria-label="Kapat">' + ICONS.x + '</button>' : '') +
+            '</div>' +
+          '</div>' +
+          '<p style="font-size:12px;color:var(--ink-muted);line-height:1.5;margin-top:12px;">Öğrencilerin güvenle açıp oynayabileceği eğitsel oyun bağlantıları.</p>' +
+          formHtml + listHtml +
+        '</div>'
+      );
+    }
+
+    function renderRightPanel(isMobile) {
+      var now = new Date();
+      var q = getCurrentQuote();
+      var quoteFormHtml = '';
+      if (state.isAdmin && state.showQuoteForm) {
+        quoteFormHtml =
+          '<form data-form="add-quote" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">' +
+            '<textarea class="textarea input-sm" name="text" rows="2" placeholder="Alıntı sözü yazın..." required></textarea>' +
+            '<input class="input input-sm" name="author" placeholder="Yazar / Düşünür adı" required />' +
+            '<input class="input input-sm" name="source" placeholder="Kitap veya kaynak (isteğe bağlı)" />' +
+            '<button type="submit" class="btn btn-navy btn-sm" style="width:100%;">Sözü Ekle</button>' +
+          '</form>';
+      }
+
+      return (
+        '<div class="stack-sm">' +
+          '<div class="side-card" style="text-align:center;">' +
+            (isMobile ? '<div style="display:flex;justify-content:flex-end;margin-bottom:4px;"><button type="button" class="icon-btn icon-btn-neutral" data-action="close-mobile-right" aria-label="Kapat">' + ICONS.x + '</button></div>' : '') +
+            '<div data-clock-svg>' + buildClockSvg(now) + '</div>' +
+            '<div class="clock-digital" data-clock-time>' + esc(now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })) + '</div>' +
+            '<p style="font-size:14px;font-weight:500;color:var(--ink-secondary);margin-top:4px;text-transform:capitalize;" data-clock-day>' + esc(now.toLocaleDateString('tr-TR', { weekday: 'long' })) + '</p>' +
+            '<p style="font-size:12px;color:var(--ink-muted);margin-top:2px;" class="tabular-nums" data-clock-date>' + esc(now.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })) + '</p>' +
+          '</div>' +
+
+          '<div class="side-card">' +
+            '<div class="card-head">' +
+              '<div class="card-head-title"><span style="color:var(--crimson);display:inline-flex;">' + ICONS.book + '</span><h2>Günün Sözü</h2></div>' +
+              '<div style="display:flex;align-items:center;gap:4px;">' +
+                '<button type="button" class="btn btn-soft btn-sm" data-action="next-quote" title="Başka söz göster">' + ICONS.refresh + ' Yeni</button>' +
+                (state.isAdmin ? '<button type="button" class="icon-btn icon-btn-neutral" data-action="toggle-quote-form" title="Özel söz ekle">' + (state.showQuoteForm ? ICONS.x : ICONS.plus) + '</button>' : '') +
+              '</div>' +
+            '</div>' +
+            '<blockquote style="margin:14px 0 0;">' +
+              '<p class="quote-text">“' + esc(q.text) + '”</p>' +
+              '<footer class="quote-footer">' +
+                '<div>' +
+                  '<cite style="font-style:normal;font-size:14px;font-weight:600;color:var(--ink);display:block;">' + esc(q.author) + '</cite>' +
+                  (q.source ? '<span style="font-size:12px;color:var(--ink-muted);display:block;margin-top:2px;">' + esc(q.source) + '</span>' : '') +
+                '</div>' +
+                (state.isAdmin && q.isCustom
+                  ? '<button type="button" class="icon-btn" data-action="delete-quote" data-id="' + esc(q.id) + '" title="Özel sözü sil">' + ICONS.trash + '</button>'
+                  : '') +
+              '</footer>' +
+            '</blockquote>' +
+            '<p style="margin-top:12px;font-size:11px;color:var(--ink-muted);line-height:1.45;">Türk edebiyatından ve düşünce dünyasından seçki · Her yenilemede değişir</p>' +
+            quoteFormHtml +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderOverview() {
+      var d = state.data;
+      var trackedCount = d.students.filter(function (s) { return s.trackedWeekly; }).length;
+      var handsCount = d.students.filter(function (s) { return s.handRaised; }).length;
+      var weekPlans = d.lessonPlans.filter(function (p) { return p.weekNumber === d.currentWeek; });
+      var donePlans = weekPlans.filter(function (p) { return p.completed; }).length;
+
+      var pinned = d.announcements.slice().sort(function (a, b) {
+        return (Number(b.pinned) - Number(a.pinned)) || String(b.createdAt).localeCompare(String(a.createdAt));
+      }).slice(0, 2);
+
+      var upcoming = d.homeworks.slice().sort(function (a, b) {
+        return String(a.dueDate).localeCompare(String(b.dueDate));
+      }).slice(0, 3);
+
+      var annSection = '';
+      if (pinned.length > 0) {
+        annSection =
+          '<section class="card">' +
+            '<div class="card-head">' +
+              '<h2 style="font-size:21px;">Öğretmen Duyuruları</h2>' +
+              '<button type="button" class="footer-link" style="color:var(--crimson);font-weight:500;" data-action="goto-messages">Tümünü Gör</button>' +
+            '</div>' +
+            '<div class="list-divide">' + pinned.map(function (item) {
+              return (
+                '<article>' +
+                  '<div class="meta-line">' +
+                    (item.pinned ? '<span class="meta-accent" style="display:inline-flex;align-items:center;gap:4px;">' + ICONS.pin + ' Sabitlenmiş</span><span aria-hidden="true">·</span>' : '') +
+                    '<span>' + esc(item.author) + '</span><span aria-hidden="true">·</span><span class="tabular-nums">' + esc(formatDateTr(item.createdAt)) + '</span>' +
+                  '</div>' +
+                  '<h3 class="item-title">' + esc(item.title) + '</h3>' +
+                  '<p class="item-text">' + esc(item.content) + '</p>' +
+                '</article>'
+              );
+            }).join('') + '</div>' +
+          '</section>';
+      }
+
+      var hwHtml = upcoming.length === 0
+        ? '<div class="empty-state"><p class="empty-title">Şu an kayıtlı ödev bulunmuyor.</p></div>'
+        : '<div class="list-divide">' + upcoming.map(function (hw) {
+            return (
+              '<article class="item-row">' +
+                '<div class="item-body">' +
+                  '<div class="meta-line">' +
+                    '<span class="meta-strong">' + esc(hw.subject) + '</span><span aria-hidden="true">·</span>' +
+                    '<span class="tabular-nums">Son teslim: ' + esc(formatShortDateTr(hw.dueDate)) + ' ' + esc(hw.dueTime) + '</span>' +
+                  '</div>' +
+                  '<h3 class="item-title">' + esc(hw.title) + '</h3>' +
+                  '<p class="item-text">' + esc(hw.description) + '</p>' +
+                '</div>' +
+                '<div class="inline-actions" style="flex-shrink:0;">' +
+                  '<a class="btn btn-navy btn-sm" href="' + esc(buildGoogleCalUrl(hw)) + '" target="_blank" rel="noopener noreferrer">' + ICONS.calendarPlus + ' Google Takvime Ekle</a>' +
+                  '<button type="button" class="btn btn-soft btn-sm" data-action="download-ics" data-id="' + esc(hw.id) + '" title="Takvim dosyası (.ics) indir">' + ICONS.download + '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('') + '</div>';
+
+      return (
+        '<div class="stack">' +
+          '<section class="card hero-card">' +
+            renderTurkishFlag() +
+            '<h1 class="hero-title">Burak Turgut &amp; Canan Yakut</h1>' +
+            '<p class="hero-desc">Haftalık öğrenci ödev ve devamsızlık takibi, ders planları, kaynak paylaşımları ve sınıf içi söz hakkı portalı.</p>' +
+            '<div class="hero-meta">' +
+              '<span class="tabular-nums">' + d.currentWeek + '. Hafta Aktif</span>' +
+              '<span aria-hidden="true">·</span>' +
+              '<span>' + (state.isAdmin ? 'Yönetici Modu (Düzenleme Açık)' : 'Öğrenci Görüntüleme Modu') + '</span>' +
+            '</div>' +
+            '<div class="hero-actions">' +
+              '<button type="button" class="btn btn-navy" data-nav="odevler">Ödevleri Gör ' + ICONS.arrowRight + '</button>' +
+              '<button type="button" class="btn btn-soft" data-nav="soz-hakki">Söz Hakkı Seçici</button>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="summary-strip">' +
+            '<button type="button" class="summary-cell" data-nav="takip"><p class="summary-label">Takipli Öğrenci</p><p class="summary-value">' + trackedCount + '</p><p class="summary-sub">Haftalık çizelge</p></button>' +
+            '<button type="button" class="summary-cell" data-nav="odevler"><p class="summary-label">Aktif Ödev</p><p class="summary-value">' + d.homeworks.length + '</p><p class="summary-sub">Google Takvim destekli</p></button>' +
+            '<button type="button" class="summary-cell" data-nav="soz-hakki"><p class="summary-label">Söz Hakkı Havuzu</p><p class="summary-value">' + d.students.length + '</p><p class="summary-sub tabular-nums">' + handsCount + ' parmak kaldıran</p></button>' +
+            '<button type="button" class="summary-cell" data-nav="plan-not"><p class="summary-label">Ders Planı</p><p class="summary-value">' + donePlans + '/' + weekPlans.length + '</p><p class="summary-sub tabular-nums">' + d.currentWeek + '. hafta tamamlandı</p></button>' +
+          '</section>' +
+
+          annSection +
+
+          '<section class="card">' +
+            '<div class="card-head">' +
+              '<h2 style="font-size:21px;">Yaklaşan Haftalık Ödevler</h2>' +
+              '<button type="button" class="footer-link" style="color:var(--crimson);font-weight:500;" data-nav="odevler">Ödev Sayfası</button>' +
+            '</div>' +
+            hwHtml +
+          '</section>' +
+        '</div>'
+      );
+    }
+
+    function renderTracker() {
+      var d = state.data;
+      var tracked = d.students.filter(function (s) { return s.trackedWeekly; });
+      var weekKey = 'week-' + d.currentWeek;
+      var rec = d.weeklyTracking[weekKey] || { entries: {}, note: '' };
+      var getEntry = function (sid, day) {
+        return rec.entries[sid + '_' + day] || { attendance: 'bos', homework: 'bos' };
+      };
+
+      var addForm = '';
+      if (state.isAdmin && state.showAddStudentTrack) {
+        addForm =
+          '<form data-form="add-student-track" class="form-box">' +
+            '<div class="grid-4" style="align-items:end;">' +
+              '<div><label class="label">Ad</label><input class="input" name="firstName" placeholder="Örn: Deniz" required /></div>' +
+              '<div><label class="label">Soyad (Otomatik gizlenir)</label><input class="input" name="surname" placeholder="Örn: Kaya → K***" /></div>' +
+              '<div class="grid-2" style="gap:8px;">' +
+                '<div><label class="label">No</label><input class="input tabular-nums" name="number" type="number" placeholder="121" /></div>' +
+                '<div><label class="label">Sınıf</label><input class="input" name="grade" value="6-A" /></div>' +
+              '</div>' +
+              '<button type="submit" class="btn btn-crimson" style="width:100%;">Listeye Ekle</button>' +
+            '</div>' +
+          '</form>';
+      }
+
+      var rows = '';
+      if (tracked.length === 0) {
+        rows = '<tr><td colspan="' + (state.isAdmin ? 9 : 8) + '" class="center" style="padding:32px;color:var(--ink-muted);">Haftalık takip listesinde öğrenci bulunmuyor.</td></tr>';
+      } else {
+        rows = tracked.map(function (stu) {
+          var cells = WEEK_DAYS.map(function (day) {
+            var e = getEntry(stu.id, day.key);
+            var meta = state.trackMode === 'odev' ? HOMEWORK_META[e.homework] : ATTENDANCE_META[e.attendance];
+            return '<td class="center"><button type="button" class="status-cell-btn ' + meta.cls + (state.isAdmin ? ' editable' : '') + '" data-action="cycle-cell" data-sid="' + esc(stu.id) + '" data-day="' + day.key + '" title="' + esc(stu.firstName + ' ' + stu.maskedSurname + ' — ' + day.label + ': ' + meta.label) + '">' + esc(meta.short) + '</button></td>';
+          }).join('');
+
+          var summary = state.trackMode === 'odev'
+            ? WEEK_DAYS.filter(function (day) { return getEntry(stu.id, day.key).homework === 'yapildi'; }).length + ' Tam · ' +
+              WEEK_DAYS.filter(function (day) { return getEntry(stu.id, day.key).homework === 'eksik'; }).length + ' Eksik'
+            : WEEK_DAYS.filter(function (day) { return getEntry(stu.id, day.key).attendance === 'var'; }).length + ' Var · ' +
+              WEEK_DAYS.filter(function (day) { return getEntry(stu.id, day.key).attendance === 'yok'; }).length + ' Yok';
+
+          return (
+            '<tr>' +
+              '<td class="font-mono" style="color:var(--ink-muted);">' + stu.number + '</td>' +
+              '<td><strong style="font-weight:500;">' + esc(stu.firstName + ' ' + stu.maskedSurname) + '</strong> <span style="font-size:12px;color:var(--ink-muted);margin-left:6px;">' + esc(stu.grade) + '</span></td>' +
+              cells +
+              '<td class="right tabular-nums" style="font-size:12px;color:var(--ink-body);white-space:nowrap;">' + esc(summary) + '</td>' +
+              (state.isAdmin ? '<td class="right"><button type="button" class="icon-btn" data-action="delete-student" data-id="' + esc(stu.id) + '" title="Öğrenciyi Sil">' + ICONS.trash + '</button></td>' : '') +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      var legend = state.trackMode === 'odev'
+        ? '<span>Tam = Ödev yapıldı</span><span>·</span><span>Eksik = Kısmen yapıldı</span><span>·</span><span>Yok = Yapılmadı</span><span>·</span><span>— = Henüz girilmedi</span>'
+        : '<span>Var = Derste</span><span>·</span><span>Yok = Devamsız</span><span>·</span><span>İzin = İzinli</span><span>·</span><span>Geç = Geç kaldı</span>';
+
+      return (
+        '<div class="card">' +
+          '<div class="section-head">' +
+            '<div>' +
+              '<h1 class="section-title">Haftalık Öğrenci Takibi</h1>' +
+              '<p class="section-subtitle">Öğrenci soyadları gizlilik için maskelenmiştir (' + tracked.length + ' öğrenci). ' + (state.isAdmin ? 'Durumu değiştirmek için hücrelere tıklayın.' : 'Salt okunur öğrenci görünümü.') + '</p>' +
+            '</div>' +
+            '<div class="inline-actions">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-action="export-csv">' + ICONS.download + ' CSV İndir</button>' +
+              (state.isAdmin ? '<button type="button" class="btn btn-navy btn-sm" data-action="toggle-add-stu-track">' + (state.showAddStudentTrack ? ICONS.x + ' Kapat' : ICONS.plus + ' Öğrenci Ekle') + '</button>' : '') +
+            '</div>' +
+          '</div>' +
+          addForm +
+          '<div class="row-between" style="margin-top:18px;">' +
+            '<div class="segmented">' +
+              '<button type="button" class="segmented-btn ' + (state.trackMode === 'odev' ? 'active' : '') + '" data-action="set-track-mode" data-mode="odev">Ödev Takibi</button>' +
+              '<button type="button" class="segmented-btn ' + (state.trackMode === 'devamsizlik' ? 'active' : '') + '" data-action="set-track-mode" data-mode="devamsizlik">Devamsızlık Takibi</button>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:8px;">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-action="prev-week" ' + (d.currentWeek <= 1 ? 'disabled' : '') + ' aria-label="Önceki hafta">' + ICONS.chevLeft + '</button>' +
+              '<span class="tabular-nums" style="font-size:14px;font-weight:600;padding:0 6px;white-space:nowrap;">' + d.currentWeek + '. Hafta</span>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-action="next-week" aria-label="Sonraki hafta">' + ICONS.chevRight + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="table-wrap">' +
+            '<table class="track-table">' +
+              '<thead><tr>' +
+                '<th style="width:56px;">No</th><th>Öğrenci</th>' +
+                WEEK_DAYS.map(function (day) { return '<th class="center">' + day.label + '</th>'; }).join('') +
+                '<th class="right">Haftalık Özet</th>' + (state.isAdmin ? '<th style="width:40px;"></th>' : '') +
+              '</tr></thead>' +
+              '<tbody>' + rows + '</tbody>' +
+            '</table>' +
+          '</div>' +
+          '<div class="meta-line" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">' +
+            '<strong style="color:var(--ink-secondary);">Açıklama:</strong>' + legend +
+          '</div>' +
+          '<div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">' +
+            '<label class="label">' + d.currentWeek + '. Hafta Genel Notu</label>' +
+            (state.isAdmin
+              ? '<textarea class="textarea" rows="2" data-input="week-note" placeholder="Bu haftaya dair genel gözlem veya hatırlatmanızı yazın...">' + esc(rec.note || '') + '</textarea>'
+              : '<p style="font-size:14px;color:var(--ink-body);line-height:1.55;">' + esc(rec.note || 'Bu hafta için henüz genel değerlendirme notu eklenmedi.') + '</p>') +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderHomeworks() {
+      var list = state.data.homeworks;
+      var subjects = ['Tümü'];
+      list.forEach(function (h) { if (subjects.indexOf(h.subject) === -1) subjects.push(h.subject); });
+      var filtered = list.filter(function (h) { return state.hwSubjectFilter === 'Tümü' || h.subject === state.hwSubjectFilter; })
+        .sort(function (a, b) { return String(a.dueDate).localeCompare(String(b.dueDate)); });
+
+      var formHtml = '';
+      if (state.isAdmin && state.showAddHw) {
+        formHtml =
+          '<form data-form="add-hw" class="form-box">' +
+            '<div class="grid-2">' +
+              '<div><label class="label">Ödev Başlığı</label><input class="input" name="title" placeholder="Örn: Problemler Çalışma Yaprağı" required /></div>' +
+              '<div><label class="label">Ders</label><select class="select" name="subject">' +
+                SUBJECT_OPTIONS.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('') +
+              '</select></div>' +
+            '</div>' +
+            '<div class="grid-3">' +
+              '<div><label class="label">Son Teslim Tarihi</label><input class="input tabular-nums" type="date" name="dueDate" value="' + offsetDate(3) + '" required /></div>' +
+              '<div><label class="label">Hatırlatma Saati</label><input class="input tabular-nums" type="time" name="dueTime" value="18:00" required /></div>' +
+              '<div><label class="label">Hafta</label><input class="input tabular-nums" type="number" min="1" max="40" name="weekNumber" value="' + state.data.currentWeek + '" required /></div>' +
+            '</div>' +
+            '<div><label class="label">Ödev Açıklaması</label><textarea class="textarea" name="description" rows="3" placeholder="Sayfa numaraları ve teslim detaylarını yazın..." required></textarea></div>' +
+            '<div><label class="label">Hatırlatma Notu (İsteğe bağlı)</label><input class="input" name="reminderNote" placeholder="Örn: Renkli kalemlerinizi getirmeyi unutmayın." /></div>' +
+            '<div style="display:flex;justify-content:flex-end;"><button type="submit" class="btn btn-crimson">Ödevi Yayınla</button></div>' +
+          '</form>';
+      }
+
+      var filtersHtml = subjects.length > 1
+        ? '<div class="filter-row">' + subjects.map(function (s) {
+            return '<button type="button" class="filter-btn ' + (state.hwSubjectFilter === s ? 'active' : '') + '" data-action="hw-filter" data-subject="' + esc(s) + '">' + esc(s) + '</button>';
+          }).join('') + '</div>'
+        : '';
+
+      var bodyHtml = filtered.length === 0
+        ? '<div class="empty-state"><p class="empty-title">Ödev bulunamadı</p><p class="empty-sub">' + (state.isAdmin ? '"Yeni Ödev Ekle" düğmesinden ilk ödevi paylaşabilirsiniz.' : 'Bu filtrede kayıtlı ödev yer almıyor.') + '</p></div>'
+        : '<div class="list-divide" style="margin-top:8px;">' + filtered.map(function (hw) {
+            return (
+              '<article class="item-row">' +
+                '<div class="item-body">' +
+                  '<div class="meta-line">' +
+                    '<span class="meta-accent">' + esc(hw.subject) + '</span><span aria-hidden="true">·</span>' +
+                    '<span class="tabular-nums">' + hw.weekNumber + '. Hafta</span><span aria-hidden="true">·</span>' +
+                    '<span class="tabular-nums">Teslim: ' + esc(formatShortDateTr(hw.dueDate)) + ' saat ' + esc(hw.dueTime) + '</span>' +
+                  '</div>' +
+                  '<h2 class="font-display item-title" style="font-size:19px;">' + esc(hw.title) + '</h2>' +
+                  '<p class="item-text">' + esc(hw.description) + '</p>' +
+                  (hw.reminderNote ? '<p style="font-size:12px;color:var(--ink-muted);margin-top:6px;">Not: ' + esc(hw.reminderNote) + '</p>' : '') +
+                '</div>' +
+                '<div class="item-actions">' +
+                  '<a class="btn btn-navy btn-sm" href="' + esc(buildGoogleCalUrl(hw)) + '" target="_blank" rel="noopener noreferrer">' + ICONS.calendarPlus + ' Google Takvime Ekle</a>' +
+                  '<div class="inline-actions">' +
+                    '<button type="button" class="btn btn-soft btn-sm" data-action="download-ics" data-id="' + esc(hw.id) + '">' + ICONS.download + ' .ics İndir</button>' +
+                    (state.isAdmin ? '<button type="button" class="icon-btn" data-action="delete-hw" data-id="' + esc(hw.id) + '" title="Ödevi Sil">' + ICONS.trash + '</button>' : '') +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('') + '</div>';
+
+      return (
+        '<div class="card">' +
+          '<div class="section-head">' +
+            '<div>' +
+              '<h1 class="section-title">Haftalık Ödevler</h1>' +
+              '<p class="section-subtitle">“Google Takvime Ekle” düğmesiyle ödevleri kendi takviminize ekleyip bildirim alabilirsiniz.</p>' +
+            '</div>' +
+            (state.isAdmin ? '<button type="button" class="btn btn-navy btn-sm" data-action="toggle-add-hw">' + (state.showAddHw ? ICONS.x + ' Formu Kapat' : ICONS.plus + ' Yeni Ödev Ekle') + '</button>' : '') +
+          '</div>' +
+          formHtml + filtersHtml + bodyHtml +
+        '</div>'
+      );
+    }
+
+    function renderParticipation() {
+      var students = state.data.students;
+      var raised = students.filter(function (s) { return s.handRaised; });
+      var unspoken = students.filter(function (s) { return s.spokenCount === 0; });
+      var sel = students.find(function (s) { return s.id === state.selectedId; }) || null;
+      var hl = students.find(function (s) { return s.id === state.highlightedId; }) || null;
+
+      var addForm = '';
+      if (state.isAdmin && state.showAddStudentPool) {
+        addForm =
+          '<form data-form="add-student-pool" class="form-box">' +
+            '<div class="grid-3" style="align-items:end;">' +
+              '<div><label class="label">Ad</label><input class="input" name="firstName" placeholder="Örn: Selin" required /></div>' +
+              '<div><label class="label">Soyad (Gizlenir)</label><input class="input" name="surname" placeholder="Örn: Yılmaz" /></div>' +
+              '<button type="submit" class="btn btn-crimson" style="width:100%;">Havuza Ekle</button>' +
+            '</div>' +
+          '</form>';
+      }
+
+      var displayHtml = hl
+        ? '<p style="font-size:12px;color:var(--ink-muted);" class="tabular-nums">Okul No ' + hl.number + ' · ' + esc(hl.grade) + '</p>' +
+          '<p class="picker-name">' + esc(hl.firstName + ' ' + hl.maskedSurname) + '</p>' +
+          '<p style="font-size:12px;color:var(--ink-body);margin-top:6px;">' + (hl.handRaised ? 'Parmak kaldırıyor — söz hakkı verilebilir' : 'Şu an parmak kaldırmıyor') + '</p>'
+        : '<p style="font-size:14px;color:var(--ink-muted);max-width:340px;">Rastgele bir öğrenci belirlemek için aşağıdaki düğmeye tıklayın.</p>';
+
+      var tiles = students.map(function (stu) {
+        var cls = 'stu-tile';
+        if (state.selectedId === stu.id) cls += ' selected';
+        else if (state.highlightedId === stu.id && state.isSpinning) cls += ' spinning';
+        else if (stu.handRaised) cls += ' raised';
+        return (
+          '<div class="' + cls + '">' +
+            '<button type="button" class="stu-tile-main" data-action="toggle-hand" data-id="' + esc(stu.id) + '">' +
+              '<p class="font-mono" style="font-size:11px;color:var(--ink-muted);">No ' + stu.number + '</p>' +
+              '<p class="stu-name">' + esc(stu.firstName + ' ' + stu.maskedSurname) + '</p>' +
+              '<div class="stu-meta">' +
+                (stu.handRaised ? '<span class="stu-hand">' + ICONS.hand + ' Parmak kaldırdı</span>' : '<span>Bekliyor</span>') +
+                '<span>·</span><span class="tabular-nums">' + stu.spokenCount + ' kez</span>' +
+              '</div>' +
+            '</button>' +
+            (state.isAdmin ? '<button type="button" class="icon-btn" data-action="delete-student" data-id="' + esc(stu.id) + '" title="Öğrenciyi Sil">' + ICONS.trash + '</button>' : '') +
+          '</div>'
+        );
+      }).join('');
+
+      return (
+        '<div class="card">' +
+          '<div class="section-head">' +
+            '<div>' +
+              '<h1 class="section-title">Söz Hakkı Seçici</h1>' +
+              '<p class="section-subtitle tabular-nums">' + students.length + ' öğrenci · ' + raised.length + ' parmak kaldıran · ' + unspoken.length + ' henüz söz almayan</p>' +
+            '</div>' +
+            (state.isAdmin
+              ? '<div class="inline-actions">' +
+                  '<button type="button" class="btn btn-navy btn-sm" data-action="toggle-add-stu-pool">' + (state.showAddStudentPool ? ICONS.x + ' Kapat' : ICONS.plus + ' Öğrenci Ekle') + '</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-action="reset-spoken">' + ICONS.reset + ' Sayıları Sıfırla</button>' +
+                '</div>'
+              : '') +
+          '</div>' +
+          addForm +
+          '<div class="picker-stage">' +
+            '<div class="segmented segmented-dark" style="background:#FFFFFF;">' +
+              '<button type="button" class="segmented-btn ' + (state.poolFilter === 'hands' ? 'active' : '') + '" data-action="pool-filter" data-filter="hands">Parmak Kaldıranlar (' + raised.length + ')</button>' +
+              '<button type="button" class="segmented-btn ' + (state.poolFilter === 'unspoken' ? 'active' : '') + '" data-action="pool-filter" data-filter="unspoken">Söz Almayanlar (' + unspoken.length + ')</button>' +
+              '<button type="button" class="segmented-btn ' + (state.poolFilter === 'all' ? 'active' : '') + '" data-action="pool-filter" data-filter="all">Tüm Sınıf (' + students.length + ')</button>' +
+            '</div>' +
+            '<div class="picker-display ' + (sel && !state.isSpinning ? 'picker-selected' : '') + '">' + displayHtml + '</div>' +
+            '<div class="inline-actions" style="justify-content:center;">' +
+              '<button type="button" class="btn btn-crimson" data-action="pick-random" ' + (state.isSpinning || students.length === 0 ? 'disabled' : '') + '>' + ICONS.shuffle + ' ' + (state.isSpinning ? 'Seçiliyor...' : 'Rastgele Seç') + '</button>' +
+              (state.isAdmin && sel && !state.isSpinning ? '<button type="button" class="btn btn-navy" data-action="grant-floor" data-id="' + esc(sel.id) + '">' + ICONS.check + ' Söz Hakkı Ver</button>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="row-between" style="margin-top:24px;">' +
+            '<h2 style="font-family:var(--font-sans);font-size:14px;font-weight:600;">Sınıf Listesi (' + students.length + ' Öğrenci)</h2>' +
+            (state.isAdmin && raised.length > 0 ? '<button type="button" class="footer-link" data-action="clear-hands">Tüm Elleri İndir</button>' : '') +
+          '</div>' +
+          '<p style="font-size:12px;color:var(--ink-muted);margin-top:4px;">' + (state.isAdmin ? 'Bir öğrencinin parmak kaldırma durumunu açıp kapatmak için ismine tıklayın.' : 'Parmak kaldıran öğrenciler listede vurgulu olarak gösterilir.') + '</p>' +
+          '<div class="roster-grid">' + tiles + '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderPlansAndNotes() {
+      var d = state.data;
+      var sub = state.planSubTab;
+      var btnLabel = state.showPlanForm
+        ? ICONS.x + ' Formu Kapat'
+        : ICONS.plus + ' ' + (sub === 'planlar' ? 'Plan Ekle / Yükle' : sub === 'kaynaklar' ? 'Kaynak Ekle' : 'Mesaj / Duyuru Ekle');
+
+      var content = '';
+
+      if (sub === 'planlar') {
+        var form = '';
+        if (state.isAdmin && state.showPlanForm) {
+          form =
+            '<form data-form="add-plan" class="form-box">' +
+              '<div class="grid-4">' +
+                '<div><label class="label">Hafta</label><input class="input tabular-nums" name="weekNumber" type="number" min="1" max="40" value="' + d.currentWeek + '" /></div>' +
+                '<div><label class="label">Gün</label><select class="select" name="day">' + WEEK_DAYS.map(function (w) { return '<option value="' + w.key + '">' + w.label + '</option>'; }).join('') + '</select></div>' +
+                '<div><label class="label">Ders Saati</label><input class="input" name="lessonHour" value="1. Ders" /></div>' +
+                '<div><label class="label">Ders</label><select class="select" name="subject">' + SUBJECT_OPTIONS.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('') + '</select></div>' +
+              '</div>' +
+              '<div><label class="label">Konu</label><input class="input" name="topic" placeholder="Dersin konusu" required /></div>' +
+              '<div><label class="label">Kazanım / Hedef</label><textarea class="textarea" name="objectives" rows="2" placeholder="Bu derste hedeflenen kazanımlar..."></textarea></div>' +
+              '<div><label class="label">Not (İsteğe bağlı)</label><input class="input" name="notes" placeholder="Etkinlik veya araç-gereç notu" /></div>' +
+              '<div class="row-between">' +
+                '<div class="inline-actions">' +
+                  '<label class="btn btn-outline btn-sm" style="cursor:pointer;">' + ICONS.upload + ' Dosya Yükle (.txt, .pdf, .csv, görsel)<input type="file" accept=".txt,.md,.csv,.json,.pdf,image/*" data-file="plan-file" style="display:none;" /></label>' +
+                  (state.pendingPlanAtt ? '<span style="font-size:12px;color:var(--green);font-weight:500;">' + esc(state.pendingPlanAtt.name) + '</span>' : '') +
+                '</div>' +
+                '<button type="submit" class="btn btn-crimson">Planı Kaydet</button>' +
+              '</div>' +
+            '</form>';
+        }
+
+        var weeks = [];
+        d.lessonPlans.forEach(function (p) { if (weeks.indexOf(p.weekNumber) === -1) weeks.push(p.weekNumber); });
+        weeks.sort(function (a, b) { return a - b; });
+        var wFilterHtml = weeks.length > 1
+          ? '<div class="filter-row">' +
+              '<button type="button" class="filter-btn ' + (state.planWeekFilter === 'all' ? 'active' : '') + '" data-action="plan-week-filter" data-week="all">Tüm Haftalar</button>' +
+              weeks.map(function (w) { return '<button type="button" class="filter-btn ' + (state.planWeekFilter === w ? 'active' : '') + '" data-action="plan-week-filter" data-week="' + w + '">' + w + '. Hafta</button>'; }).join('') +
+            '</div>'
+          : '';
+
+        var dayOrder = { pazartesi: 0, sali: 1, carsamba: 2, persembe: 3, cuma: 4 };
+        var filteredPlans = d.lessonPlans.filter(function (p) {
+          return state.planWeekFilter === 'all' || p.weekNumber === state.planWeekFilter;
+        }).sort(function (a, b) {
+          return (a.weekNumber - b.weekNumber) || ((dayOrder[a.day] || 0) - (dayOrder[b.day] || 0));
+        });
+
+        var list = filteredPlans.length === 0
+          ? '<div class="empty-state"><p class="empty-title">Henüz ders planı eklenmedi.</p></div>'
+          : '<div class="list-divide" style="margin-top:8px;">' + filteredPlans.map(function (p) {
+              var dayLabel = (WEEK_DAYS.find(function (w) { return w.key === p.day; }) || { label: p.day }).label;
+              var isText = p.attachmentContent && p.attachmentContent.indexOf('data:') !== 0;
+              return (
+                '<article class="item-row">' +
+                  '<div style="display:flex;align-items:flex-start;gap:12px;flex:1;min-width:0;">' +
+                    '<button type="button" style="border:0;background:transparent;padding:2px 0 0;flex-shrink:0;' + (state.isAdmin ? '' : 'cursor:default;') + '" data-action="toggle-plan" data-id="' + esc(p.id) + '" title="' + (p.completed ? 'Tamamlandı' : 'Planlandı') + '">' + (p.completed ? ICONS.checkCircle : ICONS.circle) + '</button>' +
+                    '<div class="item-body">' +
+                      '<div class="meta-line">' +
+                        '<span class="meta-accent">' + esc(p.subject) + '</span><span>·</span>' +
+                        '<span class="tabular-nums">' + p.weekNumber + '. Hafta</span><span>·</span>' +
+                        '<span>' + esc(dayLabel) + ', ' + esc(p.lessonHour) + '</span><span>·</span>' +
+                        '<span>' + (p.completed ? 'Tamamlandı' : 'Planlandı') + '</span>' +
+                      '</div>' +
+                      '<h3 class="item-title">' + esc(p.topic) + '</h3>' +
+                      '<p class="item-text">' + esc(p.objectives) + '</p>' +
+                      (p.notes ? '<p style="font-size:12px;color:var(--ink-muted);margin-top:5px;">Not: ' + esc(p.notes) + '</p>' : '') +
+                      (p.attachmentName && p.attachmentContent
+                        ? '<div class="inline-actions" style="margin-top:10px;">' +
+                            '<button type="button" class="btn btn-soft btn-sm" data-action="dl-plan-att" data-id="' + esc(p.id) + '">' + ICONS.download + ' ' + esc(p.attachmentName) + '</button>' +
+                            (isText ? '<button type="button" class="footer-link" style="color:var(--crimson);font-weight:500;" data-action="preview-plan" data-id="' + esc(p.id) + '">' + (state.previewPlanId === p.id ? 'Önizlemeyi Gizle' : 'Önizle') + '</button>' : '') +
+                          '</div>'
+                        : '') +
+                      (state.previewPlanId === p.id && isText ? '<pre class="pre-preview">' + esc(p.attachmentContent) + '</pre>' : '') +
+                    '</div>' +
+                  '</div>' +
+                  (state.isAdmin ? '<button type="button" class="icon-btn" data-action="delete-plan" data-id="' + esc(p.id) + '" title="Planı Sil">' + ICONS.trash + '</button>' : '') +
+                '</article>'
+              );
+            }).join('') + '</div>';
+
+        content = form + wFilterHtml + list;
+      } else if (sub === 'kaynaklar') {
+        var rForm = '';
+        if (state.isAdmin && state.showPlanForm) {
+          rForm =
+            '<form data-form="add-resource" class="form-box">' +
+              '<div class="grid-3">' +
+                '<div class="span-2"><label class="label">Başlık</label><input class="input" name="title" placeholder="Örn: Kesirler Konu Özeti" required /></div>' +
+                '<div><label class="label">Ders</label><select class="select" name="subject">' + SUBJECT_OPTIONS.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('') + '</select></div>' +
+              '</div>' +
+              '<div class="grid-3">' +
+                '<div><label class="label">Tür</label><select class="select" name="kind" data-action="change-res-kind">' +
+                  '<option value="baglanti" ' + (state.resKind === 'baglanti' ? 'selected' : '') + '>Web Bağlantısı</option>' +
+                  '<option value="not" ' + (state.resKind === 'not' ? 'selected' : '') + '>Ders Notu</option>' +
+                  '<option value="dosya" ' + (state.resKind === 'dosya' ? 'selected' : '') + '>Dosya Eki</option>' +
+                '</select></div>' +
+                (state.resKind === 'baglanti'
+                  ? '<div class="span-2"><label class="label">Bağlantı (URL)</label><input class="input" name="url" placeholder="https://..." /></div>'
+                  : state.resKind === 'dosya'
+                    ? '<div class="span-2" style="display:flex;align-items:flex-end;gap:10px;"><label class="btn btn-outline btn-sm" style="cursor:pointer;">' + ICONS.upload + ' Dosya Seç<input type="file" accept=".txt,.md,.csv,.json,.pdf,image/*" data-file="res-file" style="display:none;" /></label>' + (state.pendingResAtt ? '<span style="font-size:12px;color:var(--green);font-weight:500;">' + esc(state.pendingResAtt.name) + '</span>' : '') + '</div>'
+                    : '') +
+              '</div>' +
+              '<div><label class="label">İçerik / Açıklama</label><textarea class="textarea" name="description" rows="3" placeholder="Öğrenciler için kısa not veya kaynak içeriği..."></textarea></div>' +
+              '<div style="display:flex;justify-content:flex-end;"><button type="submit" class="btn btn-crimson">Kaynağı Paylaş</button></div>' +
+            '</form>';
+        }
+
+        var rList = d.resources.length === 0
+          ? '<div class="empty-state"><p class="empty-title">Henüz kaynak veya not paylaşılmadı.</p></div>'
+          : '<div class="list-divide" style="margin-top:8px;">' + d.resources.map(function (r) {
+              var kLabel = r.kind === 'baglanti' ? 'Web Bağlantısı' : r.kind === 'dosya' ? 'Dosya' : 'Ders Notu';
+              return (
+                '<article class="item-row">' +
+                  '<div class="item-body">' +
+                    '<div class="meta-line"><span class="meta-accent">' + esc(r.subject) + '</span><span>·</span><span>' + kLabel + '</span><span>·</span><span class="tabular-nums">' + esc(formatDateTr(r.createdAt)) + '</span></div>' +
+                    '<h3 class="item-title" style="display:flex;align-items:center;gap:6px;">' + ICONS.file + ' <span>' + esc(r.title) + '</span></h3>' +
+                    (r.description ? '<p class="item-text">' + esc(r.description) + '</p>' : '') +
+                    '<div class="inline-actions" style="margin-top:10px;">' +
+                      (r.url ? '<a class="btn btn-navy btn-sm" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + ICONS.external + ' Kaynağı Aç</a>' : '') +
+                      (r.attachmentName && r.attachmentContent ? '<button type="button" class="btn btn-soft btn-sm" data-action="dl-res-att" data-id="' + esc(r.id) + '">' + ICONS.download + ' ' + esc(r.attachmentName) + '</button>' : '') +
+                    '</div>' +
+                  '</div>' +
+                  (state.isAdmin ? '<button type="button" class="icon-btn" data-action="delete-res" data-id="' + esc(r.id) + '" title="Kaynağı Sil">' + ICONS.trash + '</button>' : '') +
+                '</article>'
+              );
+            }).join('') + '</div>';
+
+        content = rForm + rList;
+      } else {
+        var mForm = '';
+        if (state.isAdmin && state.showPlanForm) {
+          mForm =
+            '<form data-form="add-ann" class="form-box">' +
+              '<div class="grid-3">' +
+                '<div class="span-2"><label class="label">Mesaj / Duyuru Başlığı</label><input class="input" name="title" placeholder="Örn: Cuma Günü Kitap Okuma Saati" required /></div>' +
+                '<div><label class="label">Gönderen</label><select class="select" name="author"><option>Burak Turgut</option><option>Canan Yakut</option><option>Burak Turgut &amp; Canan Yakut</option></select></div>' +
+              '</div>' +
+              '<div><label class="label">Mesaj Metni</label><textarea class="textarea" name="content" rows="3" placeholder="Öğrencilere ve velilere iletmek istediğiniz mesaj..." required></textarea></div>' +
+              '<div class="row-between">' +
+                '<label style="display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-secondary);cursor:pointer;"><input type="checkbox" name="pinned" checked /> Özet sayfasında üstte sabitle</label>' +
+                '<button type="submit" class="btn btn-crimson">Mesajı Yayınla</button>' +
+              '</div>' +
+            '</form>';
+        }
+
+        var sortedAnn = d.announcements.slice().sort(function (a, b) {
+          return (Number(b.pinned) - Number(a.pinned)) || String(b.createdAt).localeCompare(String(a.createdAt));
+        });
+
+        var mList = sortedAnn.length === 0
+          ? '<div class="empty-state"><p class="empty-title">Henüz duyuru veya mesaj eklenmedi.</p></div>'
+          : '<div class="list-divide" style="margin-top:8px;">' + sortedAnn.map(function (a) {
+              return (
+                '<article class="item-row">' +
+                  '<div class="item-body">' +
+                    '<div class="meta-line">' +
+                      (a.pinned ? '<span class="meta-accent" style="display:inline-flex;align-items:center;gap:4px;">' + ICONS.pin + ' Sabitlenmiş</span><span>·</span>' : '') +
+                      '<span>' + esc(a.author) + '</span><span>·</span><span class="tabular-nums">' + esc(formatDateTr(a.createdAt)) + '</span>' +
+                    '</div>' +
+                    '<h3 class="item-title">' + esc(a.title) + '</h3>' +
+                    '<p class="item-text">' + esc(a.content) + '</p>' +
+                  '</div>' +
+                  (state.isAdmin
+                    ? '<div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">' +
+                        '<button type="button" class="icon-btn icon-btn-neutral" style="' + (a.pinned ? 'color:var(--crimson);background:var(--crimson-soft);' : '') + '" data-action="pin-ann" data-id="' + esc(a.id) + '" title="' + (a.pinned ? 'Sabitlemeyi Kaldır' : 'Üste Sabitle') + '">' + ICONS.pin + '</button>' +
+                        '<button type="button" class="icon-btn" data-action="delete-ann" data-id="' + esc(a.id) + '" title="Mesajı Sil">' + ICONS.trash + '</button>' +
+                      '</div>'
+                    : '') +
+                '</article>'
+              );
+            }).join('') + '</div>';
+
+        content = mForm + mList;
+      }
+
+      return (
+        '<div class="card">' +
+          '<div class="section-head">' +
+            '<div>' +
+              '<h1 class="section-title">Ders Planları, Kaynak &amp; Notlar</h1>' +
+              '<p class="section-subtitle">Haftalık ders planları, paylaşılan çalışma kaynakları ve öğretmen mesajları.</p>' +
+            '</div>' +
+            (state.isAdmin ? '<button type="button" class="btn btn-navy btn-sm" data-action="toggle-plan-form">' + btnLabel + '</button>' : '') +
+          '</div>' +
+          '<div class="segmented" style="margin-top:18px;">' +
+            '<button type="button" class="segmented-btn ' + (sub === 'planlar' ? 'active' : '') + '" data-action="plan-subtab" data-sub="planlar">Ders Planları (' + d.lessonPlans.length + ')</button>' +
+            '<button type="button" class="segmented-btn ' + (sub === 'kaynaklar' ? 'active' : '') + '" data-action="plan-subtab" data-sub="kaynaklar">Kaynak &amp; Notlar (' + d.resources.length + ')</button>' +
+            '<button type="button" class="segmented-btn ' + (sub === 'mesajlar' ? 'active' : '') + '" data-action="plan-subtab" data-sub="mesajlar">Mesaj &amp; Duyurular (' + d.announcements.length + ')</button>' +
+          '</div>' +
+          content +
+        '</div>'
+      );
+    }
+
+    function renderAdminModal() {
+      if (!state.adminModalOpen) return '';
+      var d = state.data;
+      var inner = '';
+      if (!state.isAdmin) {
+        inner =
+          '<form data-form="admin-login" style="margin-top:18px;display:flex;flex-direction:column;gap:14px;">' +
+            '<p style="font-size:14px;color:var(--ink-body);line-height:1.55;">Öğrenci takibi, ödev, ders planı, oyun bağlantısı ve kaynak ekleme işlemleri yalnızca öğretmen yönetici girişiyle yapılır.</p>' +
+            '<div><label class="label">Kullanıcı Adı</label><input class="input" name="username" autocomplete="username" placeholder="Kullanıcı adınızı girin" required /></div>' +
+            '<div><label class="label">Şifre</label><input class="input" type="password" name="password" autocomplete="current-password" placeholder="••••••••" required /></div>' +
+            (state.adminError ? '<p class="error-text">' + esc(state.adminError) + '</p>' : '') +
+            '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">' +
+              '<button type="button" class="btn btn-outline" data-action="close-admin">Vazgeç</button>' +
+              '<button type="submit" class="btn btn-navy">Giriş Yap</button>' +
+            '</div>' +
+          '</form>';
+      } else {
+        inner =
+          '<div style="margin-top:18px;display:flex;flex-direction:column;gap:18px;">' +
+            '<div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;">' +
+              '<p style="font-size:14px;font-weight:600;">Aktif Oturum: burak</p>' +
+              '<p style="font-size:12px;color:var(--ink-muted);margin-top:4px;line-height:1.5;">' +
+                d.students.length + ' öğrenci · ' + d.homeworks.length + ' ödev · ' + d.lessonPlans.length + ' ders planı · ' + d.games.length + ' oyun · ' + d.resources.length + ' kaynak' +
+              '</p>' +
+            '</div>' +
+            '<div>' +
+              '<h3 style="font-family:var(--font-sans);font-size:12px;font-weight:600;color:var(--ink-secondary);margin-bottom:6px;">Yedekleme ve Taşıma</h3>' +
+              '<p style="font-size:12px;color:var(--ink-muted);line-height:1.5;margin-bottom:10px;">Tüm kayıtlar tarayıcınızda saklanır. Başka bir bilgisayara taşımak için JSON yedeğini indirip yeniden yükleyebilirsiniz.</p>' +
+              '<div class="grid-2">' +
+                '<button type="button" class="btn btn-outline btn-sm" data-action="export-json">' + ICONS.download + ' Yedeği İndir</button>' +
+                '<label class="btn btn-outline btn-sm" style="cursor:pointer;">' + ICONS.upload + ' Yedeği Yükle<input type="file" accept="application/json,.json" data-file="import-json" style="display:none;" /></label>' +
+              '</div>' +
+            '</div>' +
+            '<div style="padding-top:14px;border-top:1px solid var(--border);">' +
+              (!state.confirmReset
+                ? '<button type="button" class="footer-link" style="display:inline-flex;align-items:center;gap:6px;" data-action="ask-reset">' + ICONS.reset + ' Başlangıç verilerine sıfırla</button>'
+                : '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--crimson-soft);border:1px solid var(--crimson-border);border-radius:var(--radius-sm);padding:10px 12px;">' +
+                    '<span style="font-size:12px;color:var(--red-text);font-weight:500;">Tüm değişiklikler sıfırlansın mı?</span>' +
+                    '<div class="inline-actions"><button type="button" class="btn btn-outline btn-sm" data-action="cancel-reset">İptal</button><button type="button" class="btn btn-crimson btn-sm" data-action="do-reset">Sıfırla</button></div>' +
+                  '</div>') +
+            '</div>' +
+            '<div class="row-between" style="padding-top:12px;border-top:1px solid var(--border);">' +
+              '<button type="button" class="btn btn-danger-ghost" data-action="logout">' + ICONS.logout + ' Çıkış Yap</button>' +
+              '<button type="button" class="btn btn-navy" data-action="close-admin">Tamam</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      return (
+        '<div class="overlay" data-overlay="admin" role="dialog" aria-modal="true">' +
+          '<div class="modal-box">' +
+            '<div class="card-head">' +
+              '<div class="card-head-title"><span style="color:' + (state.isAdmin ? 'var(--green-strong)' : 'var(--crimson)') + ';display:inline-flex;">' + (state.isAdmin ? ICONS.shield : ICONS.lock) + '</span><h2 style="font-size:21px;">' + (state.isAdmin ? 'Yönetici Paneli' : 'Yönetici Girişi') + '</h2></div>' +
+              '<button type="button" class="icon-btn icon-btn-neutral" data-action="close-admin" aria-label="Kapat">' + ICONS.x + '</button>' +
+            '</div>' +
+            inner +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function render() {
+      var active = state.activeTab;
+      var mainHtml = active === 'ozet' ? renderOverview()
+        : active === 'takip' ? renderTracker()
+        : active === 'odevler' ? renderHomeworks()
+        : active === 'soz-hakki' ? renderParticipation()
+        : renderPlansAndNotes();
+
+      var navLinks = NAV_ITEMS.map(function (n) {
+        return '<a href="#' + n.id + '" class="topnav-link ' + (active === n.id ? 'active' : '') + '" data-nav="' + n.id + '">' + esc(n.label) + '</a>';
+      }).join('');
+
+      var mobileTabs = NAV_ITEMS.map(function (n) {
+        return '<button type="button" class="mobile-tab-btn ' + (active === n.id ? 'active' : '') + '" data-nav="' + n.id + '">' + esc(n.label) + '</button>';
+      }).join('');
+
+      var html =
+        '<header class="topbar"><div class="topbar-inner">' +
+          '<a href="#ozet" class="brand" data-nav="ozet">Muallim Defteri</a>' +
+          '<nav class="topnav" aria-label="Ana menü">' + navLinks + '</nav>' +
+          '<button type="button" class="btn ' + (state.isAdmin ? 'btn-green' : 'btn-navy') + ' btn-sm" data-action="open-admin">' +
+            (state.isAdmin ? ICONS.shield + ' Yönetici Paneli' : ICONS.lock + ' Yönetici Girişi') +
+          '</button>' +
+        '</div></header>' +
+
+        '<div class="mobile-strip"><div class="mobile-strip-inner">' +
+          '<div class="mobile-tabs">' + mobileTabs + '</div>' +
+          '<div class="mobile-drawer-btns">' +
+            '<button type="button" class="btn btn-soft btn-sm" data-action="open-mobile-games"><span style="color:var(--crimson);display:inline-flex;">' + ICONS.gamepad + '</span> Oyun Alanım (' + state.data.games.length + ')</button>' +
+            '<button type="button" class="btn btn-soft btn-sm" data-action="open-mobile-right"><span style="color:var(--crimson);display:inline-flex;">' + ICONS.clock + '</span> Saat &amp; Söz</button>' +
+          '</div>' +
+        '</div></div>' +
+
+        '<main class="workspace">' +
+          '<aside class="sidebar-left">' + renderGamePanel(false) + '</aside>' +
+          '<div class="main-col">' + mainHtml + '</div>' +
+          '<aside class="sidebar-right">' + renderRightPanel(false) + '</aside>' +
+        '</main>' +
+
+        '<footer class="site-footer"><div class="site-footer-inner">' +
+          '<span>Muallim Defteri · Burak Turgut &amp; Canan Yakut Sınıf Portalı</span>' +
+          '<button type="button" class="footer-link" data-action="open-admin">' + (state.isAdmin ? 'Yönetici Paneli ve Yedekleme' : 'Öğretmen Yönetici Girişi') + '</button>' +
+        '</div></footer>' +
+
+        (state.mobileGamesOpen ? '<div class="overlay left" data-overlay="mobile-games"><div class="drawer-box">' + renderGamePanel(true) + '</div></div>' : '') +
+        (state.mobileRightOpen ? '<div class="overlay right" data-overlay="mobile-right"><div class="drawer-box">' + renderRightPanel(true) + '</div></div>' : '') +
+        renderAdminModal() +
+        (state.toast ? '<div class="toast ' + esc(state.toast.tone) + '" role="status">' + esc(state.toast.text) + '</div>' : '');
+
+      var root = document.getElementById('app');
+      if (root) root.innerHTML = html;
+    }
+
+    /* ============================================================
+       Olay Dinleyicileri (Event Delegation)
+       ============================================================ */
+    function navigate(tab) {
+      state.activeTab = tab;
+      try { window.location.hash = tab; } catch (e) {}
+      render();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    }
+
+    function nextQuote() {
+      var pool = allQuotes();
+      var candidates = pool.length > 1 ? pool.filter(function (q) { return q.id !== state.currentQuoteId; }) : pool;
+      var picked = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
+      state.currentQuoteId = picked.id;
+      try { localStorage.setItem(LAST_QUOTE_KEY, picked.id); } catch (e) {}
+      render();
+    }
+
+    function pickRandomStudent() {
+      var students = state.data.students;
+      if (students.length === 0) { notify('Havuzda öğrenci bulunmuyor.', 'error'); return; }
+      var raised = students.filter(function (s) { return s.handRaised; });
+      var unspoken = students.filter(function (s) { return s.spokenCount === 0; });
+      var pool = state.poolFilter === 'hands' ? raised : state.poolFilter === 'unspoken' ? unspoken : students;
+      if (pool.length === 0) {
+        pool = students;
+        if (state.poolFilter === 'hands') notify('Parmak kaldıran öğrenci işaretli olmadığı için tüm sınıftan seçim yapılıyor.', 'info');
+      }
+      if (spinTimer) clearTimeout(spinTimer);
+      state.isSpinning = true;
+      state.selectedId = null;
+      var step = 0;
+      var total = 14;
+      function run() {
+        var c = pool[Math.floor(Math.random() * pool.length)];
+        state.highlightedId = c.id;
+        step++;
+        if (step < total) {
+          render();
+          spinTimer = setTimeout(run, 55 + step * 14);
+        } else {
+          state.selectedId = c.id;
+          state.isSpinning = false;
+          notify('Seçilen öğrenci: ' + c.firstName + ' ' + c.maskedSurname, 'success');
+        }
+      }
+      run();
+    }
+
+    document.addEventListener('click', function (e) {
+      var overlay = e.target.getAttribute && e.target.getAttribute('data-overlay');
+      if (overlay === 'admin') { state.adminModalOpen = false; state.adminError = ''; state.confirmReset = false; render(); return; }
+      if (overlay === 'mobile-games') { state.mobileGamesOpen = false; render(); return; }
+      if (overlay === 'mobile-right') { state.mobileRightOpen = false; render(); return; }
+
+      var navEl = e.target.closest ? e.target.closest('[data-nav]') : null;
+      if (navEl) {
+        e.preventDefault();
+        navigate(navEl.getAttribute('data-nav'));
+        return;
+      }
+
+      var btn = e.target.closest ? e.target.closest('[data-action]') : null;
+      if (!btn) return;
+      var action = btn.getAttribute('data-action');
+      var id = btn.getAttribute('data-id');
+
+      switch (action) {
+        case 'open-admin': state.adminModalOpen = true; state.adminError = ''; render(); break;
+        case 'close-admin': state.adminModalOpen = false; state.adminError = ''; state.confirmReset = false; render(); break;
+        case 'logout': state.isAdmin = false; saveAdmin(false); state.adminModalOpen = false; notify('Yönetici oturumu kapatıldı. Görünüm salt okunur moda geçti.', 'info'); break;
+        case 'open-mobile-games': state.mobileGamesOpen = true; render(); break;
+        case 'close-mobile-games': state.mobileGamesOpen = false; render(); break;
+        case 'open-mobile-right': state.mobileRightOpen = true; render(); break;
+        case 'close-mobile-right': state.mobileRightOpen = false; render(); break;
+        case 'toggle-game-form': state.showGameForm = !state.showGameForm; state.gameFormError = ''; render(); break;
+        case 'delete-game':
+          if (!state.isAdmin) return;
+          state.data.games = state.data.games.filter(function (g) { return g.id !== id; });
+          saveData(); notify('Oyun kaldırıldı.', 'info'); break;
+        case 'next-quote': nextQuote(); break;
+        case 'toggle-quote-form': state.showQuoteForm = !state.showQuoteForm; render(); break;
+        case 'delete-quote':
+          if (!state.isAdmin) return;
+          state.data.customQuotes = state.data.customQuotes.filter(function (q) { return q.id !== id; });
+          saveData(); nextQuote(); notify('Özel söz silindi.', 'info'); break;
+        case 'goto-messages': state.planSubTab = 'mesajlar'; navigate('plan-not'); break;
+        case 'download-ics':
+          var hw = state.data.homeworks.find(function (h) { return h.id === id; });
+          if (hw) downloadIcs(hw);
+          break;
+        case 'set-track-mode': state.trackMode = btn.getAttribute('data-mode'); render(); break;
+        case 'prev-week': if (state.data.currentWeek > 1) { state.data.currentWeek--; saveData(); render(); } break;
+        case 'next-week': state.data.currentWeek++; saveData(); render(); break;
+        case 'toggle-add-stu-track': state.showAddStudentTrack = !state.showAddStudentTrack; render(); break;
+        case 'toggle-add-stu-pool': state.showAddStudentPool = !state.showAddStudentPool; render(); break;
+        case 'cycle-cell':
+          if (!state.isAdmin) { notify('Değişiklik yapmak için yönetici girişi yapın.', 'info'); return; }
+          var sid = btn.getAttribute('data-sid');
+          var day = btn.getAttribute('data-day');
+          var wk = 'week-' + state.data.currentWeek;
+          if (!state.data.weeklyTracking[wk]) state.data.weeklyTracking[wk] = { entries: {}, note: '' };
+          var key = sid + '_' + day;
+          var cur = state.data.weeklyTracking[wk].entries[key] || { attendance: 'bos', homework: 'bos' };
+          if (state.trackMode === 'devamsizlik') {
+            var ni = (ATTENDANCE_CYCLE.indexOf(cur.attendance) + 1) % ATTENDANCE_CYCLE.length;
+            cur.attendance = ATTENDANCE_CYCLE[ni];
+          } else {
+            var nh = (HOMEWORK_CYCLE.indexOf(cur.homework) + 1) % HOMEWORK_CYCLE.length;
+            cur.homework = HOMEWORK_CYCLE[nh];
+          }
+          state.data.weeklyTracking[wk].entries[key] = cur;
+          saveData(); render(); break;
+        case 'delete-student':
+          if (!state.isAdmin) return;
+          state.data.students = state.data.students.filter(function (s) { return s.id !== id; });
+          if (state.selectedId === id) state.selectedId = null;
+          if (state.highlightedId === id) state.highlightedId = null;
+          saveData(); notify('Öğrenci listeden çıkarıldı.', 'info'); break;
+        case 'export-csv':
+          var wkKey = 'week-' + state.data.currentWeek;
+          var wRec = state.data.weeklyTracking[wkKey] || { entries: {} };
+          var tracked = state.data.students.filter(function (s) { return s.trackedWeekly; });
+          var headers = ['No', 'Öğrenci', 'Sınıf'].concat(WEEK_DAYS.map(function (w) { return w.label + ' (' + (state.trackMode === 'odev' ? 'Ödev' : 'Devamsızlık') + ')'; })).concat(['Özet']);
+          var rows = tracked.map(function (s) {
+            var cols = WEEK_DAYS.map(function (w) {
+              var en = wRec.entries[s.id + '_' + w.key] || { attendance: 'bos', homework: 'bos' };
+              return state.trackMode === 'odev' ? HOMEWORK_META[en.homework].label : ATTENDANCE_META[en.attendance].label;
+            });
+            return [s.number, s.firstName + ' ' + s.maskedSurname, s.grade].concat(cols);
+          });
+          var csv = '\uFEFF' + [headers].concat(rows).map(function (r) {
+            return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';');
+          }).join('\n');
+          downloadText('hafta-' + state.data.currentWeek + '-' + state.trackMode + '.csv', csv, 'text/csv;charset=utf-8');
+          notify('Haftalık çizelge CSV olarak indirildi.', 'success'); break;
+        case 'toggle-add-hw': state.showAddHw = !state.showAddHw; render(); break;
+        case 'hw-filter': state.hwSubjectFilter = btn.getAttribute('data-subject'); render(); break;
+        case 'delete-hw':
+          if (!state.isAdmin) return;
+          state.data.homeworks = state.data.homeworks.filter(function (h) { return h.id !== id; });
+          saveData(); notify('Ödev silindi.', 'info'); break;
+        case 'pool-filter': state.poolFilter = btn.getAttribute('data-filter'); render(); break;
+        case 'pick-random': pickRandomStudent(); break;
+        case 'grant-floor':
+          if (!state.isAdmin) return;
+          state.data.students = state.data.students.map(function (s) {
+            if (s.id === id) { s.spokenCount = (s.spokenCount || 0) + 1; s.handRaised = false; }
+            return s;
+          });
+          saveData(); notify('Öğrenciye söz hakkı verildi.', 'success'); break;
+        case 'toggle-hand':
+          if (!state.isAdmin) { notify('Parmak durumunu değiştirmek için yönetici girişi yapın.', 'info'); return; }
+          state.data.students = state.data.students.map(function (s) {
+            if (s.id === id) s.handRaised = !s.handRaised;
+            return s;
+          });
+          saveData(); render(); break;
+        case 'clear-hands':
+          if (!state.isAdmin) return;
+          state.data.students.forEach(function (s) { s.handRaised = false; });
+          saveData(); notify('Tüm parmak kaldırma işaretleri temizlendi.', 'info'); break;
+        case 'reset-spoken':
+          if (!state.isAdmin) return;
+          state.data.students.forEach(function (s) { s.spokenCount = 0; });
+          state.selectedId = null;
+          saveData(); notify('Söz alma sayıları sıfırlandı.', 'info'); break;
+        case 'plan-subtab': state.planSubTab = btn.getAttribute('data-sub'); state.showPlanForm = false; render(); break;
+        case 'toggle-plan-form': state.showPlanForm = !state.showPlanForm; render(); break;
+        case 'plan-week-filter':
+          var wVal = btn.getAttribute('data-week');
+          state.planWeekFilter = wVal === 'all' ? 'all' : parseInt(wVal, 10);
+          render(); break;
+        case 'toggle-plan':
+          if (!state.isAdmin) return;
+          state.data.lessonPlans = state.data.lessonPlans.map(function (p) {
+            if (p.id === id) p.completed = !p.completed;
+            return p;
+          });
+          saveData(); render(); break;
+        case 'delete-plan':
+          if (!state.isAdmin) return;
+          state.data.lessonPlans = state.data.lessonPlans.filter(function (p) { return p.id !== id; });
+          saveData(); notify('Ders planı silindi.', 'info'); break;
+        case 'preview-plan': state.previewPlanId = state.previewPlanId === id ? null : id; render(); break;
+        case 'dl-plan-att':
+          var pl = state.data.lessonPlans.find(function (p) { return p.id === id; });
+          if (pl && pl.attachmentContent) {
+            if (pl.attachmentContent.indexOf('data:') === 0) downloadDataUrl(pl.attachmentName, pl.attachmentContent);
+            else downloadText(pl.attachmentName, pl.attachmentContent, pl.attachmentType);
+          }
+          break;
+        case 'dl-res-att':
+          var rs = state.data.resources.find(function (r) { return r.id === id; });
+          if (rs && rs.attachmentContent) {
+            if (rs.attachmentContent.indexOf('data:') === 0) downloadDataUrl(rs.attachmentName, rs.attachmentContent);
+            else downloadText(rs.attachmentName, rs.attachmentContent, rs.attachmentType);
+          }
+          break;
+        case 'delete-res':
+          if (!state.isAdmin) return;
+          state.data.resources = state.data.resources.filter(function (r) { return r.id !== id; });
+          saveData(); notify('Kaynak kaldırıldı.', 'info'); break;
+        case 'pin-ann':
+          if (!state.isAdmin) return;
+          state.data.announcements = state.data.announcements.map(function (a) {
+            if (a.id === id) a.pinned = !a.pinned;
+            return a;
+          });
+          saveData(); render(); break;
+        case 'delete-ann':
+          if (!state.isAdmin) return;
+          state.data.announcements = state.data.announcements.filter(function (a) { return a.id !== id; });
+          saveData(); notify('Mesaj silindi.', 'info'); break;
+        case 'export-json':
+          downloadText('muallim-defteri-yedek-' + offsetDate(0) + '.json', JSON.stringify(state.data, null, 2), 'application/json;charset=utf-8');
+          notify('Portal yedeği indirildi.', 'success'); break;
+        case 'ask-reset': state.confirmReset = true; render(); break;
+        case 'cancel-reset': state.confirmReset = false; render(); break;
+        case 'do-reset':
+          state.data = createSeedData();
+          state.confirmReset = false;
+          state.adminModalOpen = false;
+          saveData(); notify('Portal başlangıç verilerine sıfırlandı.', 'info'); break;
+      }
+    });
+
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      var type = form.getAttribute('data-form');
+      if (!type) return;
+      e.preventDefault();
+      var fd = new FormData(form);
+
+      if (type === 'admin-login') {
+        var u = String(fd.get('username') || '').trim().toLowerCase();
+        var p = String(fd.get('password') || '');
+        if (u === ADMIN_USER && p === ADMIN_PASS) {
+          state.isAdmin = true;
+          saveAdmin(true);
+          state.adminModalOpen = false;
+          state.adminError = '';
+          notify('Yönetici girişi başarılı. Artık tüm alanları düzenleyebilirsiniz.', 'success');
+        } else {
+          state.adminError = 'Kullanıcı adı veya şifre hatalı. Lütfen tekrar deneyin.';
+          render();
+        }
+      } else if (type === 'add-game') {
+        if (!state.isAdmin) return;
+        var gt = String(fd.get('title') || '').trim();
+        var gu = sanitizeUrl(fd.get('url'));
+        if (!gt) { state.gameFormError = 'Lütfen oyun adını yazın.'; render(); return; }
+        if (!gu) { state.gameFormError = 'Geçerli bir bağlantı girin (örnek: https://ornekoyun.com).'; render(); return; }
+        state.data.games.unshift({
+          id: genId('game'), title: gt, url: gu,
+          category: String(fd.get('category') || 'Genel'),
+          description: String(fd.get('description') || '').trim(),
+          createdAt: new Date().toISOString()
+        });
+        state.showGameForm = false; state.gameFormError = '';
+        saveData(); notify('"' + gt + '" oyun alanına eklendi.', 'success');
+      } else if (type === 'add-quote') {
+        if (!state.isAdmin) return;
+        var qt = String(fd.get('text') || '').trim();
+        var qa = String(fd.get('author') || '').trim();
+        if (!qt || !qa) return;
+        var qObj = { id: genId('quote'), text: qt, author: qa, source: String(fd.get('source') || '').trim(), isCustom: true };
+        state.data.customQuotes.unshift(qObj);
+        state.currentQuoteId = qObj.id;
+        state.showQuoteForm = false;
+        saveData(); notify('Yeni söz eklendi.', 'success');
+      } else if (type === 'add-student-track' || type === 'add-student-pool') {
+        if (!state.isAdmin) return;
+        var fn = String(fd.get('firstName') || '').trim();
+        if (!fn) return;
+        var maxNum = state.data.students.reduce(function (m, s) { return Math.max(m, s.number || 100); }, 100);
+        var ms = maskSurname(fd.get('surname'));
+        state.data.students.push({
+          id: genId('stu'), firstName: fn, maskedSurname: ms,
+          number: parseInt(fd.get('number'), 10) || (maxNum + 1),
+          grade: String(fd.get('grade') || '6-A').trim(),
+          trackedWeekly: type === 'add-student-track', handRaised: false, spokenCount: 0
+        });
+        state.showAddStudentTrack = false; state.showAddStudentPool = false;
+        saveData(); notify(fn + ' ' + ms + ' listeye eklendi.', 'success');
+      } else if (type === 'add-hw') {
+        if (!state.isAdmin) return;
+        state.data.homeworks.unshift({
+          id: genId('hw'),
+          title: String(fd.get('title') || '').trim(),
+          subject: String(fd.get('subject') || 'Genel'),
+          dueDate: String(fd.get('dueDate') || offsetDate(3)),
+          dueTime: String(fd.get('dueTime') || '18:00'),
+          weekNumber: parseInt(fd.get('weekNumber'), 10) || state.data.currentWeek,
+          description: String(fd.get('description') || '').trim(),
+          reminderNote: String(fd.get('reminderNote') || '').trim(),
+          createdAt: new Date().toISOString()
+        });
+        state.showAddHw = false;
+        saveData(); notify('Ödev eklendi. Google Takvime eklenebilir.', 'success');
+      } else if (type === 'add-plan') {
+        if (!state.isAdmin) return;
+        var att = state.pendingPlanAtt;
+        state.data.lessonPlans.push({
+          id: genId('lp'),
+          weekNumber: parseInt(fd.get('weekNumber'), 10) || state.data.currentWeek,
+          day: String(fd.get('day') || 'pazartesi'),
+          lessonHour: String(fd.get('lessonHour') || '1. Ders').trim(),
+          subject: String(fd.get('subject') || 'Genel'),
+          topic: String(fd.get('topic') || '').trim(),
+          objectives: String(fd.get('objectives') || '').trim() || 'Belirtilmedi',
+          notes: String(fd.get('notes') || '').trim(),
+          completed: false,
+          attachmentName: att ? att.name : undefined,
+          attachmentType: att ? att.type : undefined,
+          attachmentContent: att ? att.content : undefined,
+          createdAt: new Date().toISOString()
+        });
+        state.pendingPlanAtt = null; state.showPlanForm = false;
+        saveData(); notify('Ders planı eklendi.', 'success');
+      } else if (type === 'add-resource') {
+        if (!state.isAdmin) return;
+        var kind = String(fd.get('kind') || 'baglanti');
+        var urlVal = null;
+        if (kind === 'baglanti') {
+          urlVal = sanitizeUrl(fd.get('url'));
+          if (!urlVal) { notify('Geçerli bir bağlantı adresi girin.', 'error'); return; }
+        }
+        var rAtt = state.pendingResAtt;
+        state.data.resources.unshift({
+          id: genId('res'),
+          title: String(fd.get('title') || '').trim(),
+          subject: String(fd.get('subject') || 'Genel'),
+          kind: kind,
+          url: urlVal || undefined,
+          description: String(fd.get('description') || '').trim(),
+          attachmentName: rAtt ? rAtt.name : undefined,
+          attachmentType: rAtt ? rAtt.type : undefined,
+          attachmentContent: rAtt ? rAtt.content : undefined,
+          createdAt: new Date().toISOString()
+        });
+        state.pendingResAtt = null; state.showPlanForm = false;
+        saveData(); notify('Kaynak paylaşıldı.', 'success');
+      } else if (type === 'add-ann') {
+        if (!state.isAdmin) return;
+        state.data.announcements.unshift({
+          id: genId('ann'),
+          title: String(fd.get('title') || '').trim(),
+          content: String(fd.get('content') || '').trim(),
+          author: String(fd.get('author') || 'Burak Turgut'),
+          pinned: form.querySelector('[name="pinned"]').checked,
+          createdAt: new Date().toISOString()
+        });
+        state.showPlanForm = false;
+        saveData(); notify('Mesaj / duyuru yayınlandı.', 'success');
+      }
+    });
+
+    document.addEventListener('change', function (e) {
+      if (e.target.getAttribute('data-action') === 'change-res-kind') {
+        state.resKind = e.target.value;
+        render();
+        return;
+      }
+      var fileKind = e.target.getAttribute('data-file');
+      if (!fileKind) return;
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (fileKind === 'import-json') {
+        var rJson = new FileReader();
+        rJson.onload = function () {
+          try {
+            var parsed = JSON.parse(String(rJson.result));
+            if (!parsed || !Array.isArray(parsed.students)) { notify('Geçersiz yedek dosyası.', 'error'); return; }
+            state.data = parsed;
+            state.adminModalOpen = false;
+            saveData(); notify('Yedek veriler başarıyla yüklendi.', 'success');
+          } catch (err) { notify('JSON dosyası okunamadı.', 'error'); }
+        };
+        rJson.readAsText(file, 'utf-8');
+        return;
+      }
+
+      if (file.size > MAX_FILE_BYTES) {
+        notify('Dosya çok büyük. Lütfen 1,5 MB altında bir dosya seçin.', 'error');
+        return;
+      }
+      var isText = file.type.indexOf('text/') === 0 || /\.(txt|md|csv|json)$/i.test(file.name);
+      var reader = new FileReader();
+      reader.onload = function () {
+        var att = { name: file.name, type: isText ? 'text/plain' : (file.type || 'application/octet-stream'), content: String(reader.result || '') };
+        if (fileKind === 'plan-file') state.pendingPlanAtt = att;
+        else if (fileKind === 'res-file') state.pendingResAtt = att;
+        notify('"' + file.name + '" eklendi.', 'success');
+      };
+      if (isText) reader.readAsText(file, 'utf-8');
+      else reader.readAsDataURL(file);
+    });
+
+    document.addEventListener('input', function (e) {
+      if (e.target.getAttribute('data-input') === 'week-note' && state.isAdmin) {
+        var wk = 'week-' + state.data.currentWeek;
+        if (!state.data.weeklyTracking[wk]) state.data.weeklyTracking[wk] = { entries: {}, note: '' };
+        state.data.weeklyTracking[wk].note = e.target.value;
+        saveData();
+      }
+    });
+
+    window.addEventListener('hashchange', function () {
+      state.activeTab = readHashTab();
+      render();
+    });
+
+    /* Başlat */
+    render();
+    setInterval(updateClocksInPlace, 1000);
+  })();
+  </script>
+</body>
+</html>
