@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muallim Defteri — Sınıf ve Ödev Portalı</title>
-  <meta name="description" content="Burak Turgut ve Canan Yakut öğretmenler için haftalık öğrenci takibi, ödevler, Google Takvim bağlantısı, söz hakkı seçici, ders planları ve kaynak portalı." />
-  <meta property="og:title" content="Muallim Defteri — Sınıf ve Ödev Portalı" />
+  <title>Canan Yakut — Eğitim Platformu</title>
+  <meta name="description" content="Canan Yakut eğitim platformu: haftalık öğrenci takibi, ödevler, Google Takvim bağlantısı, söz hakkı seçici, ders planları, kaynaklar ve oyun alanı." />
+  <meta property="og:title" content="Canan Yakut — Eğitim Platformu" />
   <meta property="og:description" content="Haftalık ödev ve devamsızlık takibi, 20 öğrencili söz hakkı seçici, ders planları, kaynaklar ve Türk edebiyatından alıntılar." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -14,38 +14,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F7F9;
+      --bg: #F4F7FF;
       --surface: #FFFFFF;
-      --surface-muted: #F8F9FB;
-      --surface-hover: #ECEFF3;
-      --border: #E2E6EC;
-      --border-soft: #ECEFF3;
-      --ink: #111827;
-      --ink-secondary: #374151;
-      --ink-body: #4B5563;
+      --surface-muted: #F5F7FC;
+      --surface-hover: #EBF0FA;
+      --border: #DCE4F2;
+      --border-soft: #EBF0F8;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --ink-body: #475569;
       --ink-muted: #64748B;
       --ink-subtle: #94A3B8;
-      --navy: #1E293B;
-      --navy-hover: #0F172A;
-      --crimson: #C8102E;
-      --crimson-hover: #A00C24;
-      --crimson-soft: #FEF2F2;
-      --crimson-border: #FECACA;
-      --green: #166534;
+      --navy: #3730A3;
+      --navy-hover: #312E81;
+      --crimson: #E11D48;
+      --crimson-hover: #BE123C;
+      --crimson-soft: #FFF1F2;
+      --crimson-border: #FECDD3;
+      --green: #047857;
       --green-soft: #ECFDF5;
-      --green-strong: #16A34A;
-      --amber: #92400E;
+      --green-strong: #10B981;
+      --amber: #B45309;
       --amber-soft: #FFFBEB;
-      --blue: #1E40AF;
+      --blue: #0369A1;
       --blue-soft: #EFF6FF;
-      --red-text: #991B1B;
+      --violet: #6D28D9;
+      --violet-soft: #F5F3FF;
+      --teal: #0F766E;
+      --teal-soft: #F0FDFA;
+      --red-text: #9F1239;
       --font-display: "Fraunces", Georgia, "Times New Roman", serif;
       --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --radius-xs: 6px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-xs: 7px;
     }
 
     *, *::before, *::after {
@@ -64,7 +68,13 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(191, 219, 254, 0.55) 0%, transparent 34%),
+        radial-gradient(circle at 92% 10%, rgba(254, 243, 199, 0.6) 0%, transparent 32%),
+        radial-gradient(circle at 85% 88%, rgba(233, 213, 255, 0.45) 0%, transparent 36%),
+        radial-gradient(circle at 12% 85%, rgba(167, 243, 208, 0.42) 0%, transparent 34%);
+      background-attachment: fixed;
       color: var(--ink);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -138,9 +148,9 @@
       transition: color 0.16s ease, border-color 0.16s ease;
     }
 
-    .topnav-link:hover { color: var(--ink); }
+    .topnav-link:hover { color: var(--navy); }
     .topnav-link.active {
-      color: var(--ink);
+      color: var(--navy);
       border-bottom-color: var(--crimson);
     }
 
@@ -454,8 +464,35 @@
 
     /* Hero Masthead & Waving Turkish Flag */
     .hero-card {
+      position: relative;
+      overflow: hidden;
       text-align: center;
-      padding: 36px 28px;
+      padding: 40px 28px 34px;
+      background: linear-gradient(180deg, #F0F6FF 0%, #FFFFFF 52%, #FFF9F5 100%);
+      border-color: #D5E2FA;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #3B82F6 0%, #10B981 30%, #F59E0B 58%, #E11D48 82%, #7C3AED 100%);
+    }
+    .panel-violet {
+      border-top: 4px solid #7C3AED;
+    }
+    .panel-sky {
+      border-top: 4px solid #0EA5E9;
+      background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 46%);
+    }
+    .panel-amber {
+      border-top: 4px solid #F59E0B;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 54%);
+    }
+    .panel-emerald {
+      border-top: 4px solid #10B981;
     }
 
     .flag-wrap {
@@ -591,27 +628,38 @@
 
     /* Summary Strip */
     .summary-strip {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: transparent;
+      border: 0;
       border-radius: var(--radius-lg);
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      overflow: hidden;
+      gap: 12px;
+      overflow: visible;
     }
 
     .summary-cell {
-      border: 0;
-      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
       text-align: left;
-      padding: 20px;
-      border-right: 1px solid var(--border);
-      transition: background-color 0.15s ease;
+      padding: 18px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .summary-cell:last-child { border-right: 0; }
-    .summary-cell:hover { background: var(--surface-muted); }
-    .summary-label { font-size: 12px; font-weight: 500; color: var(--ink-muted); }
-    .summary-value { font-family: var(--font-mono); font-size: 26px; font-weight: 600; color: var(--ink); margin-top: 6px; }
-    .summary-sub { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+    .summary-cell:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .summary-cell.tone-sky { background: #EFF6FF; border-color: #BFDBFE; }
+    .summary-cell.tone-sky .summary-value { color: #0369A1; }
+    .summary-cell.tone-amber { background: #FFFBEB; border-color: #FDE68A; }
+    .summary-cell.tone-amber .summary-value { color: #B45309; }
+    .summary-cell.tone-mint { background: #ECFDF5; border-color: #A7F3D0; }
+    .summary-cell.tone-mint .summary-value { color: #047857; }
+    .summary-cell.tone-violet { background: #F5F3FF; border-color: #DDD6FE; }
+    .summary-cell.tone-violet .summary-value { color: #6D28D9; }
+    .summary-label { font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
+    .summary-value { font-family: var(--font-mono); font-size: 28px; font-weight: 600; color: var(--ink); margin-top: 6px; }
+    .summary-sub { font-size: 12px; color: var(--ink-body); margin-top: 4px; }
 
     /* Tracking Table */
     .table-wrap { overflow-x: auto; margin-top: 18px; }
@@ -920,8 +968,6 @@
       .flag-canvas { width: 198px; height: 132px; }
       .flag-shaft { height: 156px; }
       .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .summary-cell:nth-child(2) { border-right: 0; }
-      .summary-cell:nth-child(1), .summary-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
       .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
       .span-2 { grid-column: span 1; }
       .item-row { flex-direction: column; }
@@ -1316,7 +1362,7 @@
           {
             id: 'ann-1', title: 'Yeni Dönem Sınıf Portalına Hoş Geldiniz',
             content: 'Haftalık ödevlerimizi, ders planlarımızı ve kaynaklarımızı bu portal üzerinden güncel olarak takip edebilirsiniz. Ödevlerin yanındaki "Google Takvime Ekle" bağlantısıyla telefonunuza hatırlatıcı kurabilirsiniz.',
-            author: 'Burak Turgut & Canan Yakut', pinned: true, createdAt: nowIso
+            author: 'Canan Yakut', pinned: true, createdAt: nowIso
           }
         ],
         customQuotes: []
@@ -1330,6 +1376,13 @@
         var parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.students)) return createSeedData();
         var seed = createSeedData();
+        var anns = Array.isArray(parsed.announcements) ? parsed.announcements : seed.announcements;
+        anns = anns.map(function (a) {
+          if (a && typeof a.author === 'string' && a.author.indexOf('Burak Turgut') !== -1) {
+            return Object.assign({}, a, { author: 'Canan Yakut' });
+          }
+          return a;
+        });
         return {
           version: 1,
           currentWeek: parsed.currentWeek || 1,
@@ -1339,7 +1392,7 @@
           games: Array.isArray(parsed.games) ? parsed.games : [],
           lessonPlans: Array.isArray(parsed.lessonPlans) ? parsed.lessonPlans : seed.lessonPlans,
           resources: Array.isArray(parsed.resources) ? parsed.resources : seed.resources,
-          announcements: Array.isArray(parsed.announcements) ? parsed.announcements : seed.announcements,
+          announcements: anns,
           customQuotes: Array.isArray(parsed.customQuotes) ? parsed.customQuotes : []
         };
       } catch (e) { return createSeedData(); }
@@ -1589,9 +1642,9 @@
       }
 
       return (
-        '<div class="side-card">' +
+        '<div class="side-card panel-violet">' +
           '<div class="card-head">' +
-            '<div class="card-head-title"><span style="color:var(--crimson);display:inline-flex;">' + ICONS.gamepad + '</span><h2>Oyun Alanım</h2></div>' +
+            '<div class="card-head-title"><span style="color:var(--violet);display:inline-flex;">' + ICONS.gamepad + '</span><h2>Oyun Alanım</h2></div>' +
             '<div style="display:flex;align-items:center;gap:4px;">' +
               (state.isAdmin
                 ? '<button type="button" class="btn btn-navy btn-sm" data-action="toggle-game-form">' + (state.showGameForm ? ICONS.x + ' Kapat' : ICONS.plus + ' Ekle') + '</button>'
@@ -1621,7 +1674,7 @@
 
       return (
         '<div class="stack-sm">' +
-          '<div class="side-card" style="text-align:center;">' +
+          '<div class="side-card panel-sky" style="text-align:center;">' +
             (isMobile ? '<div style="display:flex;justify-content:flex-end;margin-bottom:4px;"><button type="button" class="icon-btn icon-btn-neutral" data-action="close-mobile-right" aria-label="Kapat">' + ICONS.x + '</button></div>' : '') +
             '<div data-clock-svg>' + buildClockSvg(now) + '</div>' +
             '<div class="clock-digital" data-clock-time>' + esc(now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })) + '</div>' +
@@ -1629,9 +1682,9 @@
             '<p style="font-size:12px;color:var(--ink-muted);margin-top:2px;" class="tabular-nums" data-clock-date>' + esc(now.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })) + '</p>' +
           '</div>' +
 
-          '<div class="side-card">' +
+          '<div class="side-card panel-amber">' +
             '<div class="card-head">' +
-              '<div class="card-head-title"><span style="color:var(--crimson);display:inline-flex;">' + ICONS.book + '</span><h2>Günün Sözü</h2></div>' +
+              '<div class="card-head-title"><span style="color:var(--amber);display:inline-flex;">' + ICONS.book + '</span><h2>Günün Sözü</h2></div>' +
               '<div style="display:flex;align-items:center;gap:4px;">' +
                 '<button type="button" class="btn btn-soft btn-sm" data-action="next-quote" title="Başka söz göster">' + ICONS.refresh + ' Yeni</button>' +
                 (state.isAdmin ? '<button type="button" class="icon-btn icon-btn-neutral" data-action="toggle-quote-form" title="Özel söz ekle">' + (state.showQuoteForm ? ICONS.x : ICONS.plus) + '</button>' : '') +
@@ -1719,7 +1772,7 @@
         '<div class="stack">' +
           '<section class="card hero-card">' +
             renderTurkishFlag() +
-            '<h1 class="hero-title">Burak Turgut &amp; Canan Yakut</h1>' +
+            '<h1 class="hero-title">Canan Yakut Eğitim Platformu</h1>' +
             '<p class="hero-desc">Haftalık öğrenci ödev ve devamsızlık takibi, ders planları, kaynak paylaşımları ve sınıf içi söz hakkı portalı.</p>' +
             '<div class="hero-meta">' +
               '<span class="tabular-nums">' + d.currentWeek + '. Hafta Aktif</span>' +
@@ -1728,15 +1781,15 @@
             '</div>' +
             '<div class="hero-actions">' +
               '<button type="button" class="btn btn-navy" data-nav="odevler">Ödevleri Gör ' + ICONS.arrowRight + '</button>' +
-              '<button type="button" class="btn btn-soft" data-nav="soz-hakki">Söz Hakkı Seçici</button>' +
+              '<button type="button" class="btn btn-crimson" data-nav="soz-hakki">Söz Hakkı Seçici</button>' +
             '</div>' +
           '</section>' +
 
           '<section class="summary-strip">' +
-            '<button type="button" class="summary-cell" data-nav="takip"><p class="summary-label">Takipli Öğrenci</p><p class="summary-value">' + trackedCount + '</p><p class="summary-sub">Haftalık çizelge</p></button>' +
-            '<button type="button" class="summary-cell" data-nav="odevler"><p class="summary-label">Aktif Ödev</p><p class="summary-value">' + d.homeworks.length + '</p><p class="summary-sub">Google Takvim destekli</p></button>' +
-            '<button type="button" class="summary-cell" data-nav="soz-hakki"><p class="summary-label">Söz Hakkı Havuzu</p><p class="summary-value">' + d.students.length + '</p><p class="summary-sub tabular-nums">' + handsCount + ' parmak kaldıran</p></button>' +
-            '<button type="button" class="summary-cell" data-nav="plan-not"><p class="summary-label">Ders Planı</p><p class="summary-value">' + donePlans + '/' + weekPlans.length + '</p><p class="summary-sub tabular-nums">' + d.currentWeek + '. hafta tamamlandı</p></button>' +
+            '<button type="button" class="summary-cell tone-sky" data-nav="takip"><p class="summary-label">Takipli Öğrenci</p><p class="summary-value">' + trackedCount + '</p><p class="summary-sub">Haftalık çizelge</p></button>' +
+            '<button type="button" class="summary-cell tone-amber" data-nav="odevler"><p class="summary-label">Aktif Ödev</p><p class="summary-value">' + d.homeworks.length + '</p><p class="summary-sub">Google Takvim destekli</p></button>' +
+            '<button type="button" class="summary-cell tone-mint" data-nav="soz-hakki"><p class="summary-label">Söz Hakkı Havuzu</p><p class="summary-value">' + d.students.length + '</p><p class="summary-sub tabular-nums">' + handsCount + ' parmak kaldıran</p></button>' +
+            '<button type="button" class="summary-cell tone-violet" data-nav="plan-not"><p class="summary-label">Ders Planı</p><p class="summary-value">' + donePlans + '/' + weekPlans.length + '</p><p class="summary-sub tabular-nums">' + d.currentWeek + '. hafta tamamlandı</p></button>' +
           '</section>' +
 
           annSection +
@@ -2151,7 +2204,7 @@
             '<form data-form="add-ann" class="form-box">' +
               '<div class="grid-3">' +
                 '<div class="span-2"><label class="label">Mesaj / Duyuru Başlığı</label><input class="input" name="title" placeholder="Örn: Cuma Günü Kitap Okuma Saati" required /></div>' +
-                '<div><label class="label">Gönderen</label><select class="select" name="author"><option>Burak Turgut</option><option>Canan Yakut</option><option>Burak Turgut &amp; Canan Yakut</option></select></div>' +
+                '<div><label class="label">Gönderen</label><input class="input" name="author" value="Canan Yakut" /></div>' +
               '</div>' +
               '<div><label class="label">Mesaj Metni</label><textarea class="textarea" name="content" rows="3" placeholder="Öğrencilere ve velilere iletmek istediğiniz mesaj..." required></textarea></div>' +
               '<div class="row-between">' +
@@ -2311,7 +2364,7 @@
         '</main>' +
 
         '<footer class="site-footer"><div class="site-footer-inner">' +
-          '<span>Muallim Defteri · Burak Turgut &amp; Canan Yakut Sınıf Portalı</span>' +
+          '<span>Canan Yakut Eğitim Platformu · Muallim Defteri</span>' +
           '<button type="button" class="footer-link" data-action="open-admin">' + (state.isAdmin ? 'Yönetici Paneli ve Yedekleme' : 'Öğretmen Yönetici Girişi') + '</button>' +
         '</div></footer>' +
 
@@ -2674,7 +2727,7 @@
           id: genId('ann'),
           title: String(fd.get('title') || '').trim(),
           content: String(fd.get('content') || '').trim(),
-          author: String(fd.get('author') || 'Burak Turgut'),
+          author: String(fd.get('author') || 'Canan Yakut'),
           pinned: form.querySelector('[name="pinned"]').checked,
           createdAt: new Date().toISOString()
         });
