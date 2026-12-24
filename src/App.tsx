@@ -40,9 +40,14 @@ const NAV_ITEMS: { id: ActiveTab; label: string }[] = [
 ];
 
 function readTabFromHash(): ActiveTab {
-  const hash = window.location.hash.replace('#', '').trim();
-  const valid = NAV_ITEMS.some((item) => item.id === hash);
-  return valid ? (hash as ActiveTab) : 'ozet';
+  try {
+    if (typeof window === 'undefined') return 'ozet';
+    const hash = window.location.hash.replace('#', '').trim();
+    const valid = NAV_ITEMS.some((item) => item.id === hash);
+    return valid ? (hash as ActiveTab) : 'ozet';
+  } catch {
+    return 'ozet';
+  }
 }
 
 export default function App() {
